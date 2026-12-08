@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - FlowerBouquetShop.pk</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  </head>
+  <body class="font-['Inter',sans-serif] bg-[#f7f9f9] text-[#334047]">
+    <div class="bg-[#0f3728] text-white">
+      <div
+        class="max-w-[1780px] mx-auto px-5 lg:px-16 h-[76 px] flex items-center justify-between gap-4"
+      >
+        <p class="text-sm md:text-lg">
+          Fresh Flowers Delivery in Islamabad and Rawalpindi - Order Now
+        </p>
+        <div class="flex items-center gap-6 text-xl whitespace-nowrap">
+          <a href="/shop.html" aria-label="Search">🔍</a>
+          <b id="cartTotal">Rs 0</b>
+          <a href="/cart.html" aria-label="Cart" class="relative"
+            >🛒<span
+              id="cartCount"
+              class="absolute -top-3 -right-3 bg-[#2a6b47] rounded-full w-5 h-5 text-xs grid place-items-center"
+              >0</span
+            ></a
+          >
+          <a href="/login.html" aria-label="Account">👤</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="bg-white border-b">
+      <div
+        class="max-w-[1780px] mx-auto px-5 lg:px-16 min-h-[119px] flex flex-wrap items-center justify-between gap-4 py-3"
+      >
+        <a
+          href="/"
+          class="font-serif font-bold text-2xl leading-tight text-[#0f3728]"
+          >💐 FlowerBouquet<br />Shop.pk</a
+        >
+        <button
+          id="menuButton"
+          class="xl:hidden text-3xl"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav
+          id="menu"
+          class="hidden xl:flex w-full xl:w-auto flex-col xl:flex-row gap-4 xl:gap-8 text-lg"
+        >
+          <a href="/">Home</a><a href="/shop.html">Shop</a>
+          <a href="/shop.html?category=flower-bouquets">Flower Bouquet ⌄</a
+          ><a href="/shop.html">Flower Jewellery ⌄</a>
+          <a href="/shop.html">Occasions ⌄</a
+          ><a href="/shop.html">Event Decor ⌄</a>
+          <a href="/shop.html?category=cakes">Cakes ⌄</a
+          ><a href="/shop.html?category=gift-combos">Gifts ⌄</a>
+          <a href="#">Delivery Areas ⌄</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-[1780px] mx-auto px-5 lg:px-16 py-20">
+      <h1 id="title" class="text-4xl font-bold text-[#0f172a] mb-12">Login</h1>
+
+      <div class="border rounded-lg p-8">
+        <p id="message" role="alert" class="hidden mb-5 p-3 rounded border"></p>
+
+        <form id="loginForm" method="post" class="hidden">
+          <label for="email" class="font-semibold text-lg"
+            >Email address <span class="text-red-600">*</span></label
+          >
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            maxlength="100"
+            autocomplete="username"
+            class="block w-full h-[60px] mt-1 mb-5 px-4 border bg-white focus:outline-[#2a6b47]"
+          />
+
+          <label for="password" class="font-semibold text-lg"
+            >Password <span class="text-red-600">*</span></label
+          >
+          <div class="relative mt-1 mb-5">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              maxlength="72"
+              autocomplete="current-password"
+              class="block w-full h-[60px] pl-4 pr-14 border bg-white focus:outline-[#2a6b47]"
+            />
+            <button
+              id="toggle"
+              type="button"
+              aria-label="Show password"
+              class="absolute right-4 top-4"
+            >
+              👁
+            </button>
+          </div>
+
+          <label class="flex items-center gap-2 font-semibold text-lg">
+            <input id="remember" type="checkbox" class="w-4 h-4" /> Remember me
+          </label>
+          <button
+            id="submit"
+            class="mt-2 px-7 py-3 text-lg font-semibold text-[#0f3728] border border-[#2a6b47] rounded hover:bg-[#0f3728] hover:text-white disabled:opacity-50"
+          >
+            Log In
+          </button>
+          <button
+            id="lost"
+            type="button"
+            class="block mt-3 text-lg text-[#2a6b47] hover:underline"
+          >
+            Lost your password?
+          </button>
+        </form>
+
+        <button
+          id="logout"
+          class="hidden px-7 py-3 font-semibold border border-[#2a6b47] rounded"
+        >
+          Log Out
+        </button>
+      </div>
+    </main>
+
+    <footer class="bg-[#131313] text-gray-400 pt-24 pb-14 px-5">
+      <div
+        class="max-w-[1780px] mx-auto grid gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.2fr] text-lg"
+      >
+        <div class="space-y-3">
+          <p class="font-serif font-bold text-3xl text-white mb-6">
+            💐 FlowerBouquet<br />Shop.pk
+          </p>
+          <p>📞 +92-314-4612096</p>
+          <p>✉ info@flowerbouquetshop.pk</p>
+          <p>
+            📍 Super Flower Market, School Rd, F-6/1, Islamabad, 46000, Pakistan
+          </p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h2 class="text-white font-bold">Quicklinks</h2>
+          <a href="/">Home</a><a href="/shop.html">Shop</a><a href="#">About</a
+          ><a href="#">Contact</a><a href="#">FAQs</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h2 class="text-white font-bold">Other Useful Links</h2>
+          <a href="#">Shipping Policy</a><a href="#">Return Policy</a
+          ><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a>
+        </div>
+        <iframe
+          title="Shop location"
+          class="w-full h-[400px]"
+          loading="lazy"
+          src="https://maps.google.com/maps?q=Super+Flower+Market+F-6+Islamabad&output=embed"
+        ></iframe>
+      </div>
+      <p class="border-t border-gray-500 mt-20 pt-12 text-center text-lg">
+        Copyright © 2026,
+        <span class="text-white">Flower Bouquet Shop</span> All Rights Reserved.
+      </p>
+    </footer>
+
+    <script src="Js/Auth.js"></script>
+  </body>
+</html>

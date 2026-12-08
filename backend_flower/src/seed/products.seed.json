@@ -1,0 +1,281 @@
+[
+    {
+        "name": "Love You Balloon Roses & Chocolate Hot Air Box",
+        "description": "A romantic gift arrangement featuring roses, chocolates and a hot-air-balloon style presentation.",
+        "price": 4999,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Love-You-Balloon-Roses-Chocolate-Hot-Air-Box-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "love",
+            "romantic",
+            "roses",
+            "chocolate",
+            "gift"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "All Chocolate Dreamcake",
+        "description": "A chocolate cake suitable for birthdays and special celebrations.",
+        "price": 3590,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/10/All-Chocolate-Dreamcake-1000x1000-1-300x300.jpg",
+        "category": "Cakes",
+        "tags": [
+            "cake",
+            "chocolate",
+            "birthday",
+            "dessert"
+        ],
+        "isBestSeller": true,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Anniversary Mixed Lilies & Roses Bouquet",
+        "description": "A mixed bouquet of lilies and roses arranged for anniversary gifting.",
+        "price": 14999,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Anniversary-Mixed-Lilies-Roses-Bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "anniversary",
+            "lilies",
+            "roses",
+            "bouquet",
+            "gift"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 8
+    },
+    {
+        "name": "Apology Sunflowers Grand White Wrap Bouquet",
+        "description": "A sunflower bouquet presented in a white wrap, suitable for apology gifting.",
+        "price": 6999,
+        "oldPrice": 7999,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Apology-Sunflowers-Grand-White-Wrap-Bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "apology",
+            "sunflowers",
+            "white wrap",
+            "bouquet"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 8
+    },
+    {
+        "name": "Birthday Bear Roses Box, Cake & Balloon Gift Set",
+        "description": "A birthday gift set combining a bear-themed rose box, cake and balloon.",
+        "price": 6999,
+        "oldPrice": 7999,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Birthday-Bear-Roses-Box-Cake-Balloon-Gift-Set-300x300.webp",
+        "category": "Gift Combo",
+        "tags": [
+            "birthday",
+            "bear",
+            "roses",
+            "cake",
+            "balloon",
+            "gift set"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 6
+    },
+    {
+        "name": "Birthday Bliss Red & Orange Rose Bouquet",
+        "description": "A red and orange rose bouquet for birthday celebrations.",
+        "price": 3499,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Birthday-Bliss-Red-Orange-Rose-Bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "birthday",
+            "red roses",
+            "orange roses",
+            "bouquet"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Birthday Roses & Cake Premium Gift Combo",
+        "description": "A birthday gift combination featuring roses and a cake.",
+        "price": 8999,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Birthday-Roses-Cake-Premium-Gift-Combo-300x300.webp",
+        "category": "Gift Combo",
+        "tags": [
+            "birthday",
+            "roses",
+            "cake",
+            "gift combo"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 6
+    },
+    {
+        "name": "Blue & White Roses Bouquet with Silver Balloons",
+        "description": "A blue and white rose bouquet paired with silver balloons.",
+        "price": 5449,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Blue-White-Roses-Bouquet-with-Silver-Balloons-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "blue roses",
+            "white roses",
+            "silver balloons",
+            "bouquet"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 8
+    },
+    {
+        "name": "Bridal Floral Garland White Chrysanthemum & Roses",
+        "description": "A bridal floral garland featuring white chrysanthemums and roses.",
+        "price": 5999,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Bridal-Floral-Garland-White-Chrysanthemum-Roses-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "bridal",
+            "garland",
+            "chrysanthemum",
+            "roses",
+            "wedding"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 5
+    },
+    {
+        "name": "Bright Sunflowers Elegant Cream Wrap Bouquet",
+        "description": "A sunflower bouquet presented in an elegant cream wrap.",
+        "price": 4450,
+        "oldPrice": 4999,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Bright-Sunflowers-Elegant-Cream-Wrap-Bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "sunflowers",
+            "cream wrap",
+            "bouquet",
+            "gift"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 8
+    },
+    {
+        "name": "Caramel Cake & Roses Birthday Gift Combo",
+        "description": "A birthday gift combination featuring a caramel cake and roses.",
+        "price": 14999,
+        "oldPrice": 16999,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Caramel-Cake-Roses-Birthday-Gift-Combo-300x300.webp",
+        "category": "Gift Combo",
+        "tags": [
+            "caramel cake",
+            "roses",
+            "birthday",
+            "gift combo"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 5
+    },
+    {
+        "name": "Chocolate Dreamcake",
+        "description": "A chocolate dreamcake for celebrations and dessert occasions.",
+        "price": 3590,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/07/All-Chocolate-Dreamcake-300x300.jpg",
+        "category": "Cakes",
+        "tags": [
+            "cake",
+            "chocolate",
+            "dreamcake",
+            "dessert"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Chocolate Heaven Cake",
+        "description": "A chocolate cake suitable for birthdays and other celebrations.",
+        "price": 2590,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/10/Chocolate-Heaven-300x300.jpg",
+        "category": "Cakes",
+        "tags": [
+            "cake",
+            "chocolate",
+            "birthday",
+            "dessert"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Chocolate Mousse Cake",
+        "description": "A chocolate mousse cake for dessert and celebration occasions.",
+        "price": 2490,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/10/Chocolate-Mousse-300x300.jpg",
+        "category": "Cakes",
+        "tags": [
+            "cake",
+            "chocolate mousse",
+            "dessert",
+            "birthday"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Classic Red Roses Black Wrap Bouquet",
+        "description": "A classic red rose bouquet presented in black wrapping.",
+        "price": 3499,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Classic-Red-Roses-Black-Wrap-Bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "red roses",
+            "black wrap",
+            "bouquet",
+            "romantic",
+            "gift"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    },
+    {
+        "name": "Classic Red Roses Signature Black & White Bouquet",
+        "description": "A classic red rose bouquet with signature black and white wrapping.",
+        "price": 3499,
+        "oldPrice": null,
+        "image": "https://flowerbouquetshop.pk/wp-content/uploads/2025/11/Classic-Red-Roses-Signature-Black-White-bouquet-300x300.webp",
+        "category": "Flower Bouquet",
+        "tags": [
+            "red roses",
+            "black and white",
+            "bouquet",
+            "romantic",
+            "gift"
+        ],
+        "isBestSeller": false,
+        "isActive": true,
+        "stock": 10
+    }
+]
