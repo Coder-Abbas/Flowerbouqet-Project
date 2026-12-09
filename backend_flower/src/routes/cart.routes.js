@@ -11,6 +11,7 @@ import {
 import protect from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
+router.use(protect);
 
 
 /**
@@ -138,18 +139,5 @@ router.delete('/remove/:productId', removeFromCart);
  *         description: Unauthorized
  */
 router.delete('/clear', clearCart);
-
-
-
-router.use(protect);
-
-
-router.get("/", getCart);
-router.post("/add", addToCart);
-router.patch("/update/:productId", updateCartQuantity);
-router.delete("/remove/:productId", removeFromCart);
-router.delete("/clear", clearCart);
-
-
 
 export default router;
