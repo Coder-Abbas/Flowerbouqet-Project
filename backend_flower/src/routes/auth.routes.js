@@ -98,15 +98,11 @@ router.get('/me', protect, getMe);
  *   post:
  *     summary: Logout user
  *     tags: [Authentication]
- *     security:
- *       - cookieAuth: []
  *     responses:
  *       200:
  *         description: Logout successful
- *       401:
- *         description: Unauthorized
  */
-router.post('/logout', protect, logout);
+router.post('/logout', logout);
 
 
 
@@ -114,7 +110,7 @@ router.post("/register", Register);
 router.post("/login", login);
 
 router.get("/me", protect, getMe);
-router.post("/logout", protect, logout);
+router.post("/logout", logout);
 
 
 export default router;

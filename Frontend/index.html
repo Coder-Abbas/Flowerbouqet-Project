@@ -1,613 +1,1385 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FlowerBouquetShop | Project WAD</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+  </head>
 
-</head>
+  <body class="overflow-x-hidden bg-white">
+    <header class="bg-[#0f3828] px-4 py-1.5">
+      <div class="flex justify-between items-center min-h-[56px]">
+        <!-- Announcement -->
+        <p class="text-white text-sm">
+          Fresh Flowers Delivery in Islamabad and Rawalpindi - Order Now
+        </p>
 
-<body class="bg-white">
+        <!-- Right Side Icons -->
+        <div class="hidden min-[901px]:flex items-center gap-6">
+          <!-- SEARCH AREA -->
+          <div id="desktop-search-area" class="relative flex items-center">
+            <!-- Search Icon -->
+            <button
+              id="desktop-search-btn"
+              type="button"
+              aria-label="Open search"
+              aria-expanded="false"
+              class="text-white text-xl p-2 cursor-pointer hover:text-gray-300 transition"
+            >
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
 
-    <header class="bg-[#0f3828] px-4 py-4">
-        <div class="flex justify-center min-[901px]:justify-between items-center">
+            <!-- Search Input -->
+            <div
+              id="desktop-search-box"
+              class="w-0 opacity-0 invisible overflow-hidden transition-all duration-300 ease-in-out"
+            >
+              <div class="relative w-[320px] max-w-[40vw]">
+                <input
+                  type="text"
+                  id="desktop-search-input"
+                  placeholder="Search products..."
+                  autocomplete="off"
+                  class="w-full h-[58px] bg-white text-gray-800 text-sm pl-4 pr-11 outline-none border border-gray-200"
+                />
 
-            <p class="text-white text-sm text-center">
-                Fresh Flowers Delivery in Islamabad and Rawalpindi - Order Now
-            </p>
-
-            <div class="hidden min-[901px]:flex items-center gap-7">
-
-               <div id="desktop-search-area" class="relative flex">
-
-    <button id="desktop-search-btn" type="button"
-        aria-label="Open search" aria-expanded="false"
-        class="cursor-pointer">
-
-        <i class="fa-solid fa-magnifying-glass text-white text-xl"></i>
-    </button>
-
-    <div id="desktop-search-box" class="hidden relative">
-
-        <input type="text" id="desktop-search-input"
-            placeholder="Search flowers..."
-            aria-label="Search flowers"
-            class="rounded bg-white pl-3 pr-9 py-1.5 outline-none text-sm w-56 text-gray-800">
-
-        <button id="desktop-search-close" type="button"
-            aria-label="Close search"
-            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 cursor-pointer hover:text-[#1f6b45]">
-
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-
-    </div>
-
-    <!-- Search Results Dropdown -->
-    <div id="search-results"
-        class="hidden absolute top-full right-0 mt-2 w-[350px] max-w-[calc(100vw-4rem)] max-h-[400px] overflow-y-auto bg-white rounded-lg shadow-lg z-50">
-
-    </div>
-
-</div>
-
-
-                <button id="desktop-cart-btn" type="button" class="relative flex items-center gap-3 cursor-pointer">
-
-                    <i class="fa-solid fa-cart-shopping text-white text-xl"></i>
-
-                    <span id="desktop-cart-count"
-                        class="absolute -top-3 -right-3 bg-[#267b54] text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">
-                        0
-                    </span>
-
-                    <span id="desktop-cart-price" class="text-white text-sm hidden">
-                        Rs. 0
-                    </span>
-
+                <!-- Close Button -->
+                <button
+                  id="desktop-search-close"
+                  type="button"
+                  aria-label="Close search"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-green-700 text-lg"
+                >
+                  <i class="fa-solid fa-xmark"></i>
                 </button>
-                <button type="button" class="cursor-pointer">
-                    <i class="fa-solid fa-user text-white text-xl"></i>
-                </button>
+              </div>
             </div>
-        </div>
-        </div>
-    </header>
 
+            <!-- Search Results Dropdown -->
+            <div
+              id="search-results"
+              class="hidden absolute top-full right-0 mt-2 w-[320px] max-w-[80vw] max-h-[400px] overflow-y-auto bg-white rounded-lg shadow-xl border border-gray-100 z-[100]"
+            ></div>
+          </div>
 
-    <nav class="bg-white border-b border-gray-100 px-4 md:px-6">
-        <div class="max-w-[1800px] mx-auto flex items-center justify-between min-h-[95px]">
+          <!-- CART -->
+          <button
+            id="desktop-cart-btn"
+            type="button"
+            class="relative flex items-center cursor-pointer"
+          >
+            <i class="fa-solid fa-cart-shopping text-white text-xl"></i>
 
-            <a href="/" class="flex items-center gap-3 shrink-0">
-                <img src="images/flowerbouquetshop-logo.webp" alt="Flower Bouquet Shop" class="w-66 h-20 ">
+            <span
+              id="desktop-cart-count"
+              class="absolute -top-3 -right-3 bg-[#267b54] text-white text-xs rounded-full w-6 h-6 flex items-center justify-center"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- USER AUTH SECTION -->
+          <div id="header-auth" class="relative">
+            <!-- Logged Out: User Icon -->
+            <a
+              id="header-login-link"
+              href="login.html"
+              aria-label="Login"
+              class="text-white text-xl hover:text-gray-300 transition"
+            >
+              <i class="fa-solid fa-user"></i>
             </a>
 
-            <nav aria-label="Main navigation" class="hidden min-[901px]:block flex-1 ml-10">
-                <ul class="flex flex-wrap items-center gap-x-7 gap-y-2 text-lg text-gray-800 whitespace-nowrap">
+            <!-- Logged In: User Name + Dropdown -->
+            <div id="header-user-menu" class="hidden">
+              <button
+                type="button"
+                id="user-dropdown-btn"
+                aria-expanded="false"
+                aria-controls="user-dropdown"
+                class="flex items-center gap-2 text-white hover:text-gray-300 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-circle-user text-xl"></i>
 
+                <span id="header-user-name" class="text-sm font-medium">
+                  User
+                </span>
 
-                    <li>
-                        <a href="/" class="inline-flex items-center py-2 border-b border-transparent
-                hover:text-[#1f6b45] hover:border-[#1f6b45] transition-colors">
-                            Home
-                        </a>
-                    </li>
+                <i
+                  id="user-dropdown-arrow"
+                  class="fa-solid fa-chevron-down text-xs transition-transform duration-200"
+                ></i>
+              </button>
 
-                    <li>
-                        <a href="/shop" class="inline-flex items-center py-2 border-b border-transparent
-                hover:text-[#1f6b45] hover:border-[#1f6b45] transition-colors">
-                            Shop
-                        </a>
-                    </li>
+              <!-- Dropdown -->
+              <div
+                id="user-dropdown"
+                class="hidden absolute right-0 top-full mt-3 w-48 bg-white rounded-md shadow-xl border border-gray-100 z-[200] overflow-hidden"
+              >
+                <a
+                  href="profile.html"
+                  class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 transition"
+                >
+                  <i class="fa-solid fa-user w-4"></i>
+                  <span>My Profile</span>
+                </a>
 
+                <div class="border-t border-gray-100"></div>
 
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors             group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Flower Bouquet
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[300px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Rose
-                                    Bouquets</a></li>
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Bridal
-                                    Bouquets</a></li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Premium
-                                    Bouquets</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Flower Jewellery -->
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Flower Jewellery
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[360px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Gajray</a>
-                            </li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Mala
-                                    Garlands</a></li>
-                        </ul>
-                    </li>
-
-
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Occasions
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[280px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Birthday</a>
-                            </li>
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Wedding</a>
-                            </li>
-                            <li><a href="#"
-                                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Anniversary</a></li>
-                        </ul>
-                    </li>
-
-
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Event Decor
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[280px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Wedding
-                                    Decor</a></li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Birthday
-                                    Decor</a></li>
-                        </ul>
-                    </li>
-
-
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Cakes
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[250px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Birthday
-                                    Cakes</a></li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Custom
-                                    Cakes</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Gifts -->
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Gifts
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[250px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Gift
-                                    Hampers</a></li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Personalized
-                                    Gifts</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Delivery Areas -->
-                    <li class="relative group">
-                        <button type="button" aria-haspopup="true" class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors
-                     group-hover:text-[#1f6b45] group-hover:border-[#1f6b45]
-                     group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]">
-                            Delivery Areas
-                            <i class="fa-solid fa-chevron-down text-xs"></i>
-                        </button>
-
-                        <ul class="absolute left-0 top-full -ml-5 w-[360px] bg-white shadow-lg border border-gray-100 z-50
-                 invisible opacity-0 transition-all duration-200
-                 group-hover:visible group-hover:opacity-100
-                 group-focus-within:visible group-focus-within:opacity-100">
-                            <li><a href="#"
-                                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50">Flower
-                                    Delivery Islamabad</a></li>
-                            <li><a href="#" class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50">Flower
-                                    Delivery Rawalpindi</a></li>
-                        </ul>
-                    </li>
-
-                </ul>
-            </nav>
-
-            <div class="flex min-[901px]:hidden items-center gap-5">
-                <button id="mobile-cart-btn" type="button" class="flex items-center gap-2 text-[#0f3828]">
-                    <span class="relative">
-                        <i class="fa-solid fa-cart-shopping text-xl"></i>
-                        <span id="mobile-cart-count" class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px]
-                            rounded-full w-4 h-4 flex items-center justify-center">
-                            0
-                        </span>
-                    </span>
-                  
-                    <span id="mobile-cart-price" class="text-sm font-medium">
-                        Rs. 0
-                    </span>
+                <button
+                  type="button"
+                  id="header-logout-btn"
+                  class="w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-right-from-bracket w-4"></i>
+                  <span>Logout</span>
                 </button>
-
-                <button id="menu-btn" type="button" class="text-[#0f3828] text-2xl">
-
-                    <i class="fa-solid fa-bars"></i>
-
-                </button>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
+    </header>
+
+    <nav class="bg-white border-b border-gray-100 px-4 md:px-6">
+      <div
+        class="max-w-[1800px] mx-auto flex items-center justify-between min-h-[95px]"
+      >
+        <a href="/index.html" class="flex items-center gap-3 shrink-0">
+          <img
+            src="images/flowerbouquetshop-logo.webp"
+            alt="Flower Bouquet Shop"
+            class="w-66 h-20"
+          />
+        </a>
+
+        <nav
+          aria-label="Main navigation"
+          class="hidden min-[901px]:block flex-1 ml-10"
+        >
+          <ul
+            class="flex flex-wrap items-center gap-x-7 gap-y-2 text-lg text-gray-800 whitespace-nowrap"
+          >
+            <li>
+              <a
+                href="/"
+                class="inline-flex items-center py-2 border-b border-transparent hover:text-[#1f6b45] hover:border-[#1f6b45] transition-colors"
+              >
+                Home
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="/shop.html"
+                class="inline-flex items-center py-2 border-b border-transparent hover:text-[#1f6b45] hover:border-[#1f6b45] transition-colors"
+              >
+                Shop
+              </a>
+            </li>
+
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Flower Bouquet
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[300px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Rose Bouquets</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Bridal Bouquets</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Premium Bouquets</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Flower Jewellery -->
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Flower Jewellery
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[360px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Gajray</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Mala Garlands</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Occasions
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[280px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Birthday</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Wedding</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Anniversary</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Event Decor
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[280px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Wedding Decor</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Birthday Decor</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Cakes
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[250px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Birthday Cakes</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Custom Cakes</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Gifts -->
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Gifts
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[250px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Gift Hampers</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Personalized Gifts</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- Delivery Areas -->
+            <li class="relative group">
+              <button
+                type="button"
+                aria-haspopup="true"
+                class="inline-flex cursor-pointer items-center gap-2 py-2 border-b border-transparent transition-colors group-hover:text-[#1f6b45] group-hover:border-[#1f6b45] group-focus-within:text-[#1f6b45] group-focus-within:border-[#1f6b45]"
+              >
+                Delivery Areas
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+
+              <ul
+                class="absolute left-0 top-full -ml-5 w-[360px] bg-white shadow-lg border border-gray-100 z-50 invisible opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+              >
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 border-b border-gray-100 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Flower Delivery Islamabad</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="block px-5 py-5 hover:text-[#1f6b45] hover:bg-gray-50"
+                    >Flower Delivery Rawalpindi</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex min-[901px]:hidden items-center gap-5">
+          <button
+            id="mobile-cart-btn"
+            type="button"
+            class="flex items-center gap-2 text-[#0f3828]"
+          >
+            <span class="relative">
+              <i class="fa-solid fa-cart-shopping text-xl"></i>
+              <span
+                id="mobile-cart-count"
+                class="absolute -top-3 -right-3 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center"
+              >
+                0
+              </span>
+            </span>
+
+            <span id="mobile-cart-price" class="text-sm font-medium">
+              Rs. 0
+            </span>
+          </button>
+
+          <button id="menu-btn" type="button" class="text-[#0f3828] text-2xl">
+            <a href="login.html" class="text-[#0f3828] text-2xl">
+              <i class="fa-solid fa-bars"></i>
+            </a>
+          </button>
+        </div>
+      </div>
     </nav>
     <div id="menu-overlay" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
 
-
-
-
     <!-- Hero section -->
-    <section class="bg-[#d6e9d9] overflow-hidden" aria-labelledby="hero-heading">
-        <div class="mx-auto px-4 sm:px-6 lg:px-6 py-10 lg:py-16
-              grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
-
-            <div class="order-1 lg:order-2 flex justify-center">
-                <img src="images/Flower-bouquet-shop.png"
-                    alt="Rose and lily flower bouquet with balloons, teddy bear and chocolates"
-                    class="w-full sm:max-w-lg lg:max-w-full h-auto object-fit">
-            </div>
-
-          
-            <div class="order-2 lg:order-1 text-center lg:text-left">
-                <h1 id="hero-heading" class="text-3xl sm:text-5xl xl:text-6xl font-bold leading-tight text-[#0f3828]">
-                    Flower Delivery in Islamabad &amp; <br> Rawalpindi
-                </h1>
-
-                <p class="mt-5 text-base sm:text-lg text-gray-800 max-w-xl mx-auto lg:mx-0">
-                    Flower Bouquet Shop brings you hand-arranged bouquets, elegant flower gifts
-                    and fresh seasonal blooms, delivered to your loved one's doorstep with same
-                    day delivery in Islamabad and Rawalpindi.
-                </p>
-
-                <!-- Buttons -->
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                    <a href="/shop" class="w-full sm:w-auto text-center px-8 py-3 rounded bg-[#1f6b45] text-white
-                  text-lg font-semibold border border-[#1f6b45]
-                  hover:bg-[#0f3828] hover:border-[#0f3828] transition-colors">
-                        Shop Flowers
-                    </a>
-
-                    <a href="https://wa.me/923000000000" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3 rounded
-                  border border-[#1f6b45] text-[#0f3828] text-lg font-semibold
-                  hover:bg-[#1f6b45] hover:text-white transition-colors">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        Order On Whatsapp
-                    </a>
-                </div>
-
-                <!-- Google review -->
-                <div class="mt-10 flex items-center justify-center lg:justify-start gap-4">
-                   <img src="images/googleicon.png" alt="GOogle icon" class="w-10 h-10">
-                    <div class="text-left leading-tight">
-                        <p class="text-gray-800">Google Review</p>
-                        <p class="text-gray-800">
-                            <span class="text-2xl font-bold text-gray-900">4.9</span>
-                            <span class="ml-1">100+ Reviews</span>
-                        </p>
-                    </div>
-                </div>
-
-            </div>
+    <section
+      class="bg-[#d6e9d9] overflow-hidden"
+      aria-labelledby="hero-heading"
+    >
+      <div
+        class="mx-auto px-4 sm:px-6 lg:px-6 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-2 items-center gap-10"
+      >
+        <div class="order-1 lg:order-2 flex justify-center">
+          <img
+            src="images/Flower-bouquet-shop.png"
+            alt="Rose and lily flower bouquet with balloons, teddy bear and chocolates"
+            class="w-full sm:max-w-lg lg:max-w-full h-auto object-fit"
+          />
         </div>
+
+        <div class="order-2 lg:order-1 text-center lg:text-left">
+          <h1
+            id="hero-heading"
+            class="text-3xl sm:text-5xl xl:text-6xl font-bold leading-tight text-[#0f3828]"
+          >
+            Flower Delivery in Islamabad &amp; <br />
+            Rawalpindi
+          </h1>
+
+          <p
+            class="mt-5 text-base sm:text-lg text-gray-800 max-w-xl mx-auto lg:mx-0"
+          >
+            Flower Bouquet Shop brings you hand-arranged bouquets, elegant
+            flower gifts and fresh seasonal blooms, delivered to your loved
+            one's doorstep with same day delivery in Islamabad and Rawalpindi.
+          </p>
+
+          <!-- Buttons -->
+          <div
+            class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
+          >
+            <a
+              href="/shop"
+              class="w-full sm:w-auto text-center px-8 py-3 rounded bg-[#1f6b45] text-white text-lg font-semibold border border-[#1f6b45] hover:bg-[#0f3828] hover:border-[#0f3828] transition-colors"
+            >
+              Shop Flowers
+            </a>
+
+            <a
+              href="https://wa.me/923000000000"
+              target="_blank"
+              rel="noopener"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3 rounded border border-[#1f6b45] text-[#0f3828] text-lg font-semibold hover:bg-[#1f6b45] hover:text-white transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              Order On Whatsapp
+            </a>
+          </div>
+
+          <!-- Google review -->
+          <div
+            class="mt-10 flex items-center justify-center lg:justify-start gap-4"
+          >
+            <img
+              src="images/googleicon.png"
+              alt="GOogle icon"
+              class="w-10 h-10"
+            />
+            <div class="text-left leading-tight">
+              <p class="text-gray-800">Google Review</p>
+              <p class="text-gray-800">
+                <span class="text-2xl font-bold text-gray-900">4.9</span>
+                <span class="ml-1">100+ Reviews</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-[#f7f8f7] py-12 md:py-16"
+      aria-labelledby="best-selling-heading"
+    >
+      <div class="mx-auto px-4 sm:px-6">
+        <h2
+          id="best-selling-heading"
+          class="mb-8 p-6 text-2xl font-bold text-gray-900 md:text-3xl"
+        >
+          Best Sellers
+        </h2>
+
+        <p
+          id="best-selling-status"
+          class="py-10 text-center text-gray-500"
+          role="status"
+          aria-live="polite"
+        >
+          Loading best sellers...
+        </p>
+
+        <div class="relative">
+          <button
+            id="best-selling-previous"
+            type="button"
+            aria-label="Previous best seller"
+            class="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0f3828] shadow-md transition hover:bg-[#0f3828] cursor-pointer hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-12 sm:w-12"
+            disabled
+          >
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+
+          <div id="best-selling-viewport" class="overflow-hidden">
+            <div id="best-selling-track" class="flex gap-6"></div>
+          </div>
+
+          <button
+            id="best-selling-next"
+            type="button"
+            aria-label="Next best seller"
+            class="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0f3828] shadow-md transition cursor-pointer hover:bg-[#0f3828] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-12 sm:w-12"
+            disabled
+          >
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <template id="product-card-template">
+      <article
+        class="h-full w-full min-w-0 shrink-0 basis-full group overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:basis-[calc(25%_-_1.125rem)] sm:p-4"
+      >
+        <div
+          class="relative aspect-square w-full overflow-hidden rounded-lg bg-gray-100"
+        >
+         
+            <img
+              data-product-image
+              alt=""
+              loading="lazy"
+              class="absolute inset-0 h-full w-full cursor-pointer object-cover object-center transition-transform duration-100 ease-out group-hover:-translate-y-2"
+            />
+
+          <div
+            data-image-fallback
+            class="absolute inset-0 hidden items-center justify-center bg-gray-100 text-sm text-gray-500"
+          >
+            Image unavailable
+          </div>
+          <span
+            data-sale-badge
+            class="absolute right-3 top-3 rounded-full bg-[#267b54] px-3 py-2 text-sm font-semibold text-white shadow-md"
+            hidden
+          >
+            Sale!
+          </span>
+        </div>
+
+        <h3
+          data-product-name
+          class="mt-4 mb-3 min-h-[52px] line-clamp-2 text-center text-lg font-bold leading-tight text-gray-900 sm:text-xl"
+        ></h3>
+
+        <div
+          class="mb-5 flex min-h-7 flex-wrap items-center justify-center gap-2"
+        >
+          <span
+            data-old-price
+            class="text-base font-semibold text-gray-400 line-through"
+            hidden
+          ></span>
+          <span
+            data-product-price
+            class="text-lg font-bold text-gray-800"
+          ></span>
+        </div>
+
+        <button
+          data-add-to-cart
+          type="button"
+          class="w-38 mx-auto flex items-center justify-center cursor-pointer rounded-md border border-[#0f3828] px-2 py-3 text-lg font-bold text-[#0f3828] transition-all duration-300 hover:bg-[#0f3828] hover:text-white hover:shadow-md disabled:cursor-wait disabled:opacity-60"
+        >
+          Add To Cart
+        </button>
+
+        <a
+          data-whatsapp-order
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-3 block w-full rounded-md bg-[#0f3828] px-4 py-3 text-center text-lg font-bold text-white transition-all duration-300 hover:bg-[#19583e] hover:shadow-lg active:scale-95"
+        >
+          Order On WhatsApp
+        </a>
+      </article>
+    </template>
+
+    <section class="bg-[#f7f8f7] py-12 md:py-16" aria-labelledby="cake-heading">
+      <div class="mx-auto px-4 sm:px-6">
+        <h2
+          id="cake-heading"
+          class="mb-8 p-6 text-2xl font-bold text-gray-900 md:text-3xl"
+        >
+          Cakes
+        </h2>
+
+        <p
+          id="cake-status"
+          class="py-10 text-center text-gray-500"
+          role="status"
+          aria-live="polite"
+        >
+          Loading Cakes...
+        </p>
+
+        <div class="relative">
+          <button
+            id="cake-previous"
+            type="button"
+            aria-label="Previous Cakes"
+            class="absolute left-0 top-1/2 cursor-pointer z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0f3828] shadow-md transition hover:bg-[#0f3828] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-12 sm:w-12"
+            disabled
+          >
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+
+          <div id="cake-viewport" class="overflow-hidden">
+            <div id="cake-track" class="flex gap-6"></div>
+          </div>
+
+          <button
+            id="cake-next"
+            type="button"
+            aria-label="Next Cakes"
+            class="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0f3828] shadow-md transition cursor-pointer hover:bg-[#0f3828] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-12 sm:w-12"
+            disabled
+          >
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-[#f7f8f7] py-12 md:py-16"
+      aria-labelledby="flower-bouquet-heading"
+    >
+      <div class="mx-auto px-4 sm:px-6">
+        <h2
+          id="flower-bouquet-heading"
+          class="mb-8 p-6 text-2xl font-bold text-gray-900 md:text-3xl"
+        >
+          Flower Bouquets
+        </h2>
+
+        <p
+          id="flower-bouquet-status"
+          class="py-10 text-center text-gray-500"
+          role="status"
+          aria-live="polite"
+        >
+          Loading Flower Bouquets...
+        </p>
+
+        <div
+          id="flower-bouquet-products"
+          class="grid auto-rows-fr grid-cols-1 items-stretch gap-6 sm:grid-cols-4"
+        ></div>
+
+        <div class="mt-8 flex justify-center">
+          <a
+            href="/shop"
+            class="w-full rounded-md bg-white border border-[#0f3828] text-[#0f3828] hover:bg-[#0f3828] px-6 py-3 text-center font-semibold hover:text-white transition hover:bg-[#19583e] sm:w-auto"
+          >
+            View More
+          </a>
+        </div>
+      </div>
     </section>
 
 
-    <!-- Navbar Hamburger menu  -->
-    <aside id="mobile-sidebar" class="fixed top-0 left-0 h-full w-[85%] max-w-[380px] bg-white z-50
-        -translate-x-full transition-transform duration-300 shadow-xl overflow-y-auto">
+    <section class="w-full px-4 py-8 sm:px-6 lg:px-8" aria-labelledby="bouquet-gifts-heading">
+      <h2
+        id="bouquet-gifts-heading"
+        class="text-2xl font-bold text-slate-900 sm:text-3xl"
+      >
+        Flower Bouquets &amp; Gifts
+      </h2>
+      <p class="mt-1 text-sm text-slate-700 sm:text-base">
+        Order or prebook your order for occasions and festivals.
+      </p>
 
-        <div class="flex justify-between items-center p-5 border-b">
-
-            <!-- Logo -->
-            <a href="#" class="flex items-center gap-2">
-                <img src="images/flowerbouquetshop-logo.webp" alt="Logo " class="sm:w-30 sm:h-12">
+      <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <article
+          class="relative aspect-[12/5] overflow-hidden rounded-2xl bg-[#f3e8d8] shadow-md"
+        >
+          <img
+            src="images/homesection 2.jpg"
+            alt="Red roses on a wooden background"
+            class="absolute inset-0 h-full w-full object-contain object-center"
+          />
+          <div
+            class="absolute inset-0 z-10 flex max-w-[72%] flex-col justify-center p-2 sm:max-w-[65%] sm:p-5 xl:p-4"
+          >
+            <h3 class="text-sm font-bold leading-tight text-slate-800 sm:text-2xl xl:text-3xl 2xl:text-4xl">
+              Send Love, One Bloom at a Time
+            </h3>
+            <p class="mt-2 text-[10px] leading-tight text-slate-900 sm:mt-3 sm:text-base 2xl:text-lg">
+              Deliver fresh flower bouquet in Islamabad and Rawalpindi with same day delivery.
+            </p>
+            <a
+              href="/shop"
+              class="mt-2 inline-flex w-fit items-center gap-2 rounded bg-green-800 px-2 py-1 text-[10px] font-semibold text-white transition hover:bg-green-900 sm:mt-4 sm:px-4 sm:py-2 sm:text-sm 2xl:text-base"
+            >
+              Shop Now
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
+          </div>
+        </article>
 
-            <button id="close-menu" type="button" class="text-2xl text-gray-700">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-        </div>
-
-
-        <div class="p-5 border-b">
-            <div class="flex items-center border border-gray-300 rounded-md px-3">
-                <input type="text" id="mobile-search-input" placeholder="Search flowers..."
-                    class="w-full py-3 outline-none text-sm">
-
-                <button id="mobile-search-btn" type="button">
-
-                    <i class="fa-solid fa-magnifying-glass text-[#0f3828]"></i>
-                </button>
-            </div>
-        </div>
-
-
-
-        <div class="flex flex-col px-5 py-3 text-gray-800">
-            <a href="/" class="py-4 border-b"> Home </a>
-            <a href="/shop.html" class="py-4 border-b">Shop </a>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Flower Bouquet
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Rose Bouquets </a>
-                    <a href="#" class="py-3"> Bridal Bouquets </a>
-                    <a href="#" class="py-3">Premium Bouquets </a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Flower Jewellery
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3"> Gajray</a>
-                    <a href="#" class="py-3">Mala Garlands</a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Occasions
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Birthday</a>
-                    <a href="#" class="py-3">Wedding</a>
-                    <a href="#" class="py-3">Anniversary</a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Event Decor
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Wedding Decor</a>
-                    <a href="#" class="py-3">Birthday Decor</a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Cakes
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Birthday Cakes</a>
-                    <a href="#" class="py-3">Custom Cakes</a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Gifts
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Gift Hampers</a>
-                    <a href="#" class="py-3">Personalized Gifts</a>
-                </div>
-            </details>
-
-            <details class="border-b group">
-                <summary class="py-4 flex justify-between items-center cursor-pointer list-none">
-                    Delivery Areas
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"></i>
-                </summary>
-
-                <div class="pl-4 pb-3 flex flex-col text-gray-600">
-                    <a href="#" class="py-3">Islamabad</a>
-                    <a href="#" class="py-3">Rawalpindi</a>
-                </div>
-            </details>
-        </div>
-    </aside>
-
-
-    <!-- Cart Sidebar -->
-    <aside id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[70]
-        translate-x-full transition-transform duration-300 shadow-xl flex flex-col">
-        <div class="flex justify-between items-center p-5 border-b">
-            <a href="/" class="flex items-center gap-2">
-                <img src="images/flowerbouquetshop-logo.webp" alt="Logo " class="w-36 h-12">
-
+        <article
+          class="relative aspect-[12/5] overflow-hidden rounded-2xl bg-[#c4c9ad] shadow-md"
+        >
+          <img
+            src="images/homesection 1.jpg"
+            alt="Pink and white bouquet on a pale green background"
+            class="absolute inset-0 h-full w-full object-contain object-center"
+          />
+          <div
+            class="absolute inset-0 z-10 flex max-w-[72%] flex-col justify-center p-2 sm:max-w-[65%] sm:p-5 xl:p-4"
+          >
+            <h3 class="text-sm font-bold leading-tight text-slate-800 sm:text-2xl xl:text-3xl 2xl:text-4xl">
+              Same Day Flower Delivery
+            </h3>
+            <p class="mt-2 text-[10px] leading-tight text-slate-900 sm:mt-3 sm:text-base 2xl:text-lg">
+              Best flower shop in Islamabad with same day flower delivery.
+            </p>
+            <a
+              href="https://wa.me/923000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex w-fit items-center gap-2 rounded bg-[#55b95f] px-2 py-1 text-[10px] font-semibold text-white transition hover:bg-[#3f9f4b] sm:mt-4 sm:px-4 sm:py-2 sm:text-sm 2xl:text-base"
+            >
+              <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
+              Call Whatsapp
             </a>
-            <button id="close-cart" type="button">
-                <i class="fa-solid fa-xmark text-2xl"></i>
-            </button>
-        </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <h2 class="font-semibold text-lg p-5 border-b">
-            Your Shopping Cart
+    <section
+      class="bg-white py-12 md:py-16"
+      aria-labelledby="customer-reviews-heading"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2
+          id="customer-reviews-heading"
+          class="mb-8 text-xl font-semibold text-[#0f3828] md:text-2xl"
+        >
+          Customer Reviews
         </h2>
 
-
-
-        <div id="cart-items" class="flex-1 overflow-y-auto p-5">
-            <p class="text-gray-500 text-center mt-10">Your cart is empty. </p>
-        </div>
-
-
-
-
-        <div class="border-t p-5">
-            <div class="flex justify-between mb-4">
-                <span class="font-semibold">
-                    Subtotal:
-                </span>
-                <span id="cart-subtotal" class="font-semibold">
-                    Rs. 0
-                </span>
+        <div class="grid items-center gap-6 lg:grid-cols-[180px_minmax(0,1fr)]">
+          <div class="flex flex-col items-center text-center">
+            <p class="font-semibold tracking-wide text-gray-800">EXCELLENT</p>
+            <p class="sr-only">Rated 4.9 out of 5 by customers</p>
+            <div
+              class="mt-1 flex text-2xl leading-none text-amber-400"
+              aria-hidden="true"
+            >
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
             </div>
-            <button class="w-full bg-[#0f3828] text-white py-3 rounded-md hover:bg-[#194c39]">
-                Proceed to Checkout
-            </button>
+            <p class="mt-2 text-xs text-gray-600">Based on 100+ reviews</p>
+            <img
+              src="https://cdn.trustindex.io/assets/platform/Google/logo.svg"
+              alt="Google"
+              class="mt-1 h-8 w-auto object-contain"
+            />
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="flex min-h-[200px] flex-col rounded-2xl bg-[#f4f4f5] p-4 sm:min-h-[275px]">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex min-w-0 items-center gap-4">
+                  <img
+                    src="https://lh3.googleusercontent.com/a-/ALV-UjXyKJIwBwq3mnS8ywwZP2Tyv9ol1nFgdlyxObpWlyoe0QfsbUnCVQ=w80-h80-c-rp-mo-br100"
+                    alt=""
+                    class="h-12 w-12 shrink-0 rounded-full object-cover"
+                  />
+                  <div class="min-w-0">
+                    <p class="truncate text-lg font-semibold text-gray-900">Ramsha Khalid</p>
+                    <p class="text-base text-gray-500">4 months ago</p>
+                  </div>
+                </div>
+                <img
+                  src="https://cdn.trustindex.io/assets/platform/Google/logo.svg"
+                  alt="Google"
+                  class="h-7 w-7 shrink-0 object-contain"
+                />
+              </div>
+              <div class="mt-4 flex items-center gap-3 text-md text-amber-400">
+                <span role="img" aria-label="5 out of 5 stars" class="flex gap-0.5">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </span>
+                <span class="relative inline-flex items-center justify-center text-md text-blue-500" role="img" aria-label="Verified review">
+                  <i class="fa-solid fa-certificate"></i>
+                  <i class="fa-solid fa-check absolute text-[9px] text-white"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-md leading-[1.4] text-gray-900">Excellent service.</p>
+            </article>
+
+            <article class="flex min-h-[200px] flex-col rounded-2xl bg-[#f4f4f5] p-6 sm:min-h-[275px]">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex min-w-0 items-center gap-4">
+                 <img
+                    src="https://lh3.googleusercontent.com/a-/ALV-UjX1GR_4y0GiaIYkcXcuMwc50gG3e4Ftd9cYtfmD1UONfweTK43G=w80-h80-c-rp-mo-br100"
+                    alt=""
+                    class="h-12 w-12 shrink-0 rounded-full object-cover"
+                  />
+                  <div class="min-w-0">
+                    <p class="truncate text-lg font-semibold text-gray-900">Ansar Abbas</p>
+                    <p class="text-base text-gray-500">5 months ago</p>
+                  </div>
+                </div>
+                <img
+                  src="https://cdn.trustindex.io/assets/platform/Google/logo.svg"
+                  alt="Google"
+                  class="h-7 w-7 shrink-0 object-contain"
+                />
+              </div>
+              <div class="mt-4 flex items-center gap-3 text-md text-amber-400">
+                <span role="img" aria-label="5 out of 5 stars" class="flex gap-0.5">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </span>
+                <span class="relative inline-flex items-center justify-center text-md text-blue-500" role="img" aria-label="Verified review">
+                  <i class="fa-solid fa-certificate"></i>
+                  <i class="fa-solid fa-check absolute text-[9px] text-white"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-md leading-[1.4] text-gray-900">
+                The flowers were fresh, vibrant, and arranged perfectly. Highly recommend this shop for any special occasion.
+              </p>
+            </article>
+
+            <article class="flex min-h-[200px] flex-col rounded-2xl bg-[#f4f4f5] p-6 sm:col-span-2 sm:min-h-[275px] lg:col-span-1">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex min-w-0 items-center gap-4">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-lg font-semibold text-emerald-800" aria-hidden="true">F</span>
+                  <div class="min-w-0">
+                    <p class="truncate text-lg font-semibold text-gray-900">Faheemahmed Jameel</p>
+                    <p class="text-base text-gray-500">5 months ago</p>
+                  </div>
+                </div>
+                <img
+                  src="https://cdn.trustindex.io/assets/platform/Google/logo.svg"
+                  alt="Google"
+                  class="h-7 w-7 shrink-0 object-contain"
+                />
+              </div>
+              <div class="mt-4 flex items-center gap-3 text-md text-amber-400">
+                <span role="img" aria-label="5 out of 5 stars" class="flex gap-0.5">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </span>
+                <span class="relative inline-flex items-center justify-center text-md text-blue-500" role="img" aria-label="Verified review">
+                  <i class="fa-solid fa-certificate"></i>
+                  <i class="fa-solid fa-check absolute text-[9px] text-white"></i>
+                </span>
+              </div>
+              <p class="mt-3 text-md leading-[1.4] text-gray-900">
+                The arrangement was gorgeous, and the fragrance was amazing. I couldn't be happier with my purchase.
+              </p>
+            </article>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-[#f7f8f7] py-12 md:py-16"
+      aria-labelledby="about-shop-heading"
+    >
+      <div
+        class="mx-auto grid  items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12"
+      >
+        <div
+          class="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-lg bg-[#e8f0eb]"
+        >
+          <img
+            src="https://flowerbouquetshop.pk/wp-content/uploads/2026/11/Vibrant-Layered-Flower-Market-Display.webp"
+            alt="A colourful flower bouquet from Flower Bouquet Shop"
+            loading="lazy"
+            class="h-full w-full object-contain"
+          />
+        </div>
+        <div>
+          <h2
+            id="about-shop-heading"
+            class="text-xl font-bold text-[#0f3828] md:text-2xl"
+          >
+            Your Trusted Online Flower Shop in Islamabad &amp; Rawalpindi
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-gray-700">
+            Some moments deserve more than words. A birthday, an anniversary, a
+            new baby, a quick “I'm sorry” or a simple “thinking of you” all feel
+            warmer with flowers.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gray-700">
+            At Flower Bouquet Shop, we make sending flowers easy. Browse our
+            collection, choose your favourite arrangement, add a personal
+            message and let us handle the rest. Our florists hand-pick every
+            stem and arrange each bouquet with care, so what arrives at your
+            door looks as beautiful as it did on your screen.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-gray-700">
+            Whether you live in Islamabad, Rawalpindi or are sending love from
+            abroad, our flower delivery service helps you stay close to the
+            people who matter.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bg-[#f7f8f7] pb-12 md:pb-16"
+      aria-labelledby="why-choose-us-heading"
+    >
+      <div class="mx-auto ml-6 mr-6 px-4 sm:px-6">
+        <h2
+          id="why-choose-us-heading"
+          class="mb-6 text-xl font-semibold text-[#0f3828] md:text-2xl"
+        >
+          Why Choose Us
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-md bg-[#e8f0eb] p-5 text-center">
+            <i
+              class="fa-solid fa-spa text-3xl text-[#0f3828]"
+              aria-hidden="true"
+            ></i>
+            <h3 class="mt-3 font-semibold text-gray-900">Fresh Flowers</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              We use fresh flowers, carefully sourced and arranged so your
+              bouquet stays vibrant for days.
+            </p>
+          </article>
+          <article class="rounded-md bg-[#e8f0eb] p-5 text-center">
+            <i
+              class="fa-solid fa-gift text-3xl text-[#0f3828]"
+              aria-hidden="true"
+            ></i>
+            <h3 class="mt-3 font-semibold text-gray-900">Flower Gifts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Every arrangement is made with real flowers, no substitutes, for a
+              natural colour and fragrance.
+            </p>
+          </article>
+          <article class="rounded-md bg-[#e8f0eb] p-5 text-center">
+            <i
+              class="fa-solid fa-shield-halved text-3xl text-[#0f3828]"
+              aria-hidden="true"
+            ></i>
+            <h3 class="mt-3 font-semibold text-gray-900">Secure Ordering</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Order with confidence through secure checkout and responsive
+              customer support.
+            </p>
+          </article>
+          <article class="rounded-md bg-[#e8f0eb] p-5 text-center">
+            <i
+              class="fa-solid fa-truck-fast text-3xl text-[#0f3828]"
+              aria-hidden="true"
+            ></i>
+            <h3 class="mt-3 font-semibold text-gray-900">Same Day Delivery</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-700">
+              Order before our daily cut-off for same-day delivery across
+              Islamabad and Rawalpindi.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navbar Hamburger menu  -->
+    <aside
+      id="mobile-sidebar"
+      class="fixed top-0 left-0 h-full w-[85%] max-w-[380px] bg-white z-50 -translate-x-full transition-transform duration-300 shadow-xl overflow-y-auto"
+    >
+      <div class="flex justify-between items-center p-5 border-b">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <img
+            src="images/flowerbouquetshop-logo.webp"
+            alt="Logo "
+            class="sm:w-30 sm:h-12"
+          />
+        </a>
+
+        <button id="close-menu" type="button" class="text-2xl text-gray-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 border-b">
+        <div class="flex items-center border border-gray-300 rounded-md px-3">
+          <input
+            type="text"
+            id="mobile-search-input"
+            placeholder="Search flowers..."
+            class="w-full py-3 outline-none text-sm"
+          />
+
+          <button id="mobile-search-btn" type="button">
+            <i class="fa-solid fa-magnifying-glass text-[#0f3828]"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col px-5 py-3 text-gray-800">
+        <a href="/" class="py-4 border-b"> Home </a>
+        <a href="/shop.html" class="py-4 border-b">Shop </a>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Flower Bouquet
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Rose Bouquets </a>
+            <a href="#" class="py-3"> Bridal Bouquets </a>
+            <a href="#" class="py-3">Premium Bouquets </a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Flower Jewellery
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3"> Gajray</a>
+            <a href="#" class="py-3">Mala Garlands</a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Occasions
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Birthday</a>
+            <a href="#" class="py-3">Wedding</a>
+            <a href="#" class="py-3">Anniversary</a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Event Decor
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Wedding Decor</a>
+            <a href="#" class="py-3">Birthday Decor</a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Cakes
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Birthday Cakes</a>
+            <a href="#" class="py-3">Custom Cakes</a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Gifts
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Gift Hampers</a>
+            <a href="#" class="py-3">Personalized Gifts</a>
+          </div>
+        </details>
+
+        <details class="border-b group">
+          <summary
+            class="py-4 flex justify-between items-center cursor-pointer list-none"
+          >
+            Delivery Areas
+            <i
+              class="fa-solid fa-chevron-down text-xs transition-transform group-open:rotate-180"
+            ></i>
+          </summary>
+
+          <div class="pl-4 pb-3 flex flex-col text-gray-600">
+            <a href="#" class="py-3">Islamabad</a>
+            <a href="#" class="py-3">Rawalpindi</a>
+          </div>
+        </details>
+      </div>
     </aside>
 
+    <!-- Cart Sidebar -->
+    <aside
+      id="cart-sidebar"
+      class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[70] translate-x-full transition-transform duration-300 shadow-xl flex flex-col"
+    >
+      <div class="flex justify-between items-center p-5 border-b">
+        <a href="/" class="flex items-center gap-2">
+          <img
+            src="images/flowerbouquetshop-logo.webp"
+            alt="Logo "
+            class="w-36 h-12"
+          />
+        </a>
+        <button id="close-cart" type="button">
+          <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+      </div>
 
+      <h2 class="font-semibold text-lg p-5 border-b">Your Shopping Cart</h2>
 
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5">
+        <p class="text-gray-500 text-center mt-10">Your cart is empty.</p>
+      </div>
+
+      <div class="border-t p-5">
+        <div class="flex justify-between mb-4">
+          <span class="font-semibold"> Subtotal: </span>
+          <span id="cart-subtotal" class="font-semibold"> Rs. 0 </span>
+        </div>
+        <button
+          class="w-full bg-[#0f3828] text-white py-3 rounded-md hover:bg-[#194c39]"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
 
     <footer class="bg-[#111] text-gray-300">
-    <div class="mx-auto  px-5 pt-14 pb-8">
-
-      <!-- Main grid: 1 col mobile, 2 col tablet, 4 col desktop -->
-      <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-
-        <!-- Brand + contact -->
-        <div class="space-y-4">
-          <a href="/" class="block">
-            <img src="images/flowerbouquetshop-logo-light-300x103.webp" alt="FlowerBouquetShop.pk" class="h-30 w-auto" />
-          </a>
-
-          <ul class="space-y-3 text-sm sm:text-base">
-            <li class="flex items-center gap-3">
-              <!-- Phone icon -->
-              <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/>
-              </svg>
-              <a href="tel:+923144612096" class="hover:text-white">+92-314-4612096</a>
-            </li>
-            <li class="flex items-center gap-3">
-              <!-- Mail icon -->
-              <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.5l-10 6.25L2 6.5V6zm0 3l10 6.25L22 9v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9z"/>
-              </svg>
-              <a href="mailto:info@flowerbouquetshop.pk" class="break-all hover:text-white">info@flowerbouquetshop.pk</a>
-            </li>
-            <li class="flex items-start gap-3">
-              <!-- Pin icon -->
-              <svg class="mt-1 h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"/>
-              </svg>
-              <span>Super Flower Market, School Rd, F-6/1 F 6/1 F-6, Islamabad, 46000, Pakistan</span>
-            </li>
-          </ul>
-
-          <!-- Social icons -->
-          <div class="flex gap-4 pt-2">
-            <a href="#" aria-label="Facebook" class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105">
-              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/>
-              </svg>
+      <div class="mx-auto px-5 pt-14 pb-8">
+        <!-- Main grid: 1 col mobile, 2 col tablet, 4 col desktop -->
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Brand + contact -->
+          <div class="space-y-4">
+            <a href="/" class="block">
+              <img
+                src="images/flowerbouquetshop-logo-light-300x103.webp"
+                alt="FlowerBouquetShop.pk"
+                class="h-30 w-auto"
+              />
             </a>
-            <a href="#" aria-label="Instagram" class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-              </svg>
-            </a>
-            <a href="#" aria-label="Google Reviews" class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105">
-              <span class="text-lg font-bold">G</span>
-            </a>
+
+            <ul class="space-y-3 text-sm sm:text-base">
+              <li class="flex items-center gap-3">
+                <!-- Phone icon -->
+                <svg
+                  class="h-5 w-5 shrink-0"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"
+                  />
+                </svg>
+                <a href="tel:+923144612096" class="hover:text-white"
+                  >+92-314-4612096</a
+                >
+              </li>
+              <li class="flex items-center gap-3">
+                <!-- Mail icon -->
+                <svg
+                  class="h-5 w-5 shrink-0"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M2 6a2 2 0 012-2h16a2 2 0 012 2v.5l-10 6.25L2 6.5V6zm0 3l10 6.25L22 9v9a2 2 0 01-2 2H4a2 2 0 01-2-2V9z"
+                  />
+                </svg>
+                <a
+                  href="mailto:info@flowerbouquetshop.pk"
+                  class="break-all hover:text-white"
+                  >info@flowerbouquetshop.pk</a
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <!-- Pin icon -->
+                <svg
+                  class="mt-1 h-5 w-5 shrink-0"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 119.5 9 2.5 2.5 0 0112 11.5z"
+                  />
+                </svg>
+                <span
+                  >Super Flower Market, School Rd, F-6/1 F 6/1 F-6, Islamabad,
+                  46000, Pakistan</span
+                >
+              </li>
+            </ul>
+
+            <!-- Social icons -->
+            <div class="flex gap-4 pt-2">
+              <a
+                href="#"
+                aria-label="Facebook"
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105"
+              >
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105"
+              >
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="1"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                aria-label="Google Reviews"
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#111] transition hover:scale-105"
+              >
+                <span class="text-lg font-bold">G</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quicklinks -->
+          <div>
+            <h3 class="mb-5 text-lg font-medium text-white">Quicklinks</h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-white">Home</a></li>
+              <li><a href="#" class="hover:text-white">Shop</a></li>
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Contact</a></li>
+              <li><a href="#" class="hover:text-white">FAQs</a></li>
+            </ul>
+          </div>
+
+          <!-- Other useful links -->
+          <div>
+            <h3 class="mb-5 text-lg font-medium text-white">
+              Other Useful Links
+            </h3>
+            <ul class="space-y-3">
+              <li><a href="#" class="hover:text-white">Shipping Policy</a></li>
+              <li><a href="#" class="hover:text-white">Return Policy</a></li>
+              <li>
+                <a href="#" class="hover:text-white">Terms &amp; Conditions</a>
+              </li>
+              <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <!-- Map -->
+          <div class="sm:col-span-2 lg:col-span-1">
+            <iframe
+              title="Shop location"
+              src="https://www.google.com/maps?q=Super+Flower+Market+F-6+Islamabad&output=embed"
+              class="h-64 w-full rounded-sm border-0 lg:h-[405px]"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            >
+            </iframe>
           </div>
         </div>
 
-        <!-- Quicklinks -->
-        <div>
-          <h3 class="mb-5 text-lg font-medium text-white">Quicklinks</h3>
-          <ul class="space-y-3">
-            <li><a href="#" class="text-white">Home</a></li>
-            <li><a href="#" class="hover:text-white">Shop</a></li>
-            <li><a href="#" class="hover:text-white">About</a></li>
-            <li><a href="#" class="hover:text-white">Contact</a></li>
-            <li><a href="#" class="hover:text-white">FAQs</a></li>
-          </ul>
-        </div>
-
-        <!-- Other useful links -->
-        <div>
-          <h3 class="mb-5 text-lg font-medium text-white">Other Useful Links</h3>
-          <ul class="space-y-3">
-            <li><a href="#" class="hover:text-white">Shipping Policy</a></li>
-            <li><a href="#" class="hover:text-white">Return Policy</a></li>
-            <li><a href="#" class="hover:text-white">Terms &amp; Conditions</a></li>
-            <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
-          </ul>
-        </div>
-
-        <!-- Map -->
-        <div class="sm:col-span-2 lg:col-span-1">
-          <iframe
-            title="Shop location"
-            src="https://www.google.com/maps?q=Super+Flower+Market+F-6+Islamabad&output=embed"
-            class="h-64 w-full rounded-sm border-0 lg:h-[405px]"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen>
-          </iframe>
+        <!-- Bottom bar -->
+        <div
+          class="mt-12 border-t border-gray-600 pt-8 text-center text-sm sm:text-base"
+        >
+          Copyright &copy; 2026,
+          <a href="/" class="text-white">Flower Bouquet Shop</a> All Rights
+          Reserved.
         </div>
       </div>
+    </footer>
 
-      <!-- Bottom bar -->
-      <div class="mt-12 border-t border-gray-600 pt-8 text-center text-sm sm:text-base">
-        Copyright &copy; 2026, <a href="/" class="text-white">Flower Bouquet Shop</a> All Rights Reserved.
-      </div>
-    </div>
-  </footer>
-
-   
-
+    <script src="Js/HeaderAuth.js" defer></script>
+    <script src="Js/Auth.js" defer></script>
+    <script src="Js/BestSelling.js" defer></script>
     <script src="Js/main.js"></script>
-    <script src="Js/search.js " defer></script>
-</body>
-
+    <script src="Js/search.js" defer></script>
+  </body>
 </html>
