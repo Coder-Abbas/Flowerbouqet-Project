@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart | Flower Bouquet Shop</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+  </head>
+  <body class="overflow-x-hidden bg-white text-gray-800">
+    <main class="mx-auto min-h-[55vh] max-w-[1100px] px-4 py-10 sm:px-6 lg:py-14">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-semibold text-gray-900 sm:text-3xl">Shopping Cart</h1>
+          <p class="mt-2 text-sm text-gray-600">
+            <span id="cart-page-item-count">0</span> items in your cart
+          </p>
+        </div>
+        <a href="/shop.html" class="text-sm font-semibold text-[#0f3828] hover:underline">Continue shopping</a>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-[1fr_320px]">
+        <section id="cart-page-items" class="divide-y divide-gray-200 rounded-md border border-gray-200 px-5" aria-label="Cart items">
+          <p class="py-12 text-center text-sm text-gray-600">Loading your cart...</p>
+        </section>
+        <aside class="h-fit rounded-md border border-gray-200 p-5">
+          <h2 class="text-lg font-semibold">Order Summary</h2>
+          <div class="mt-5 flex justify-between border-t border-gray-200 py-4">
+            <span>Subtotal</span>
+            <span id="cart-page-subtotal">Rs 0</span>
+          </div>
+          <a href="/checkout.html" class="flex min-h-11 items-center justify-center rounded-md border border-[#267b54] font-semibold text-[#0f3828] transition hover:bg-[#eef6f1]">Checkout</a>
+        </aside>
+      </div>
+    </main>
+    <script src="/Js/SiteShell.js"></script>
+    <script src="/Js/main.js"></script>
+    <script src="/Js/HeaderAuth.js" defer></script>
+    <script src="/Js/Auth.js" defer></script>
+    <script src="/Js/Cart.js" defer></script>
+    <script src="/Js/search.js" defer></script>
+  </body>
+</html>

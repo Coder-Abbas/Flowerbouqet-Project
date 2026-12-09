@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Flower Bouquet Shop</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+  </head>
+  <body class="overflow-x-hidden bg-[#f7f8f7] text-gray-800">
+    <main class="mx-auto min-h-[55vh] max-w-[1100px] px-4 py-8 sm:px-6 sm:py-12">
+      <nav aria-label="Breadcrumb" class="mb-7 text-sm text-gray-500">
+        <a href="/index.html" class="hover:text-[#0f3828]">Home</a>
+        <span aria-hidden="true" class="mx-2">/</span>
+        <span aria-current="page">My Profile</span>
+      </nav>
+
+      <div class="mx-auto max-w-3xl">
+        <div class="mb-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-[#267b54]">My Account</p>
+          <h1 class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">Profile Details</h1>
+          <p class="mt-2 text-sm text-gray-600">View the details associated with your account.</p>
+        </div>
+
+        <p id="profile-status" class="rounded-lg border border-gray-200 bg-white px-5 py-4 text-sm text-gray-600" role="status" aria-live="polite">
+          Loading your profile...
+        </p>
+
+        <section id="profile-card" class="hidden overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm" aria-labelledby="profile-name">
+          <div class="flex flex-col gap-4 bg-[#0f3828] px-5 py-6 text-white sm:flex-row sm:items-center sm:px-8">
+            <div id="profile-avatar" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/15 text-2xl font-semibold" aria-hidden="true"></div>
+            <div class="min-w-0">
+              <p class="text-sm text-white/75">Welcome back</p>
+              <h2 id="profile-name" class="mt-1 break-words text-xl font-semibold sm:text-2xl"></h2>
+            </div>
+          </div>
+          <dl class="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-8">
+            <div class="rounded-lg border border-gray-200 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Full name</dt>
+              <dd id="profile-full-name" class="mt-2 break-words font-medium text-gray-900"></dd>
+            </div>
+            <div class="rounded-lg border border-gray-200 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Email address</dt>
+              <dd id="profile-email" class="mt-2 break-all font-medium text-gray-900"></dd>
+            </div>
+            <div class="rounded-lg border border-gray-200 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Account type</dt>
+              <dd id="profile-role" class="mt-2 font-medium capitalize text-gray-900"></dd>
+            </div>
+            <div class="rounded-lg border border-gray-200 p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">Member since</dt>
+              <dd id="profile-created-at" class="mt-2 font-medium text-gray-900"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/shop.html" class="inline-flex min-h-11 items-center justify-center rounded-md bg-[#0f3828] px-5 text-sm font-semibold text-white transition hover:bg-[#19583e]">Continue Shopping</a>
+          <button id="profile-retry" type="button" class="hidden min-h-11 items-center justify-center rounded-md border border-gray-300 bg-white px-5 text-sm font-semibold text-gray-700 hover:bg-gray-50">Try Again</button>
+        </div>
+      </div>
+    </main>
+    <script src="/Js/SiteShell.js"></script>
+    <script src="/Js/main.js"></script>
+    <script src="/Js/HeaderAuth.js" defer></script>
+    <script src="/Js/Auth.js" defer></script>
+    <script src="/Js/Cart.js" defer></script>
+    <script src="/Js/Profile.js" defer></script>
+    <script src="/Js/search.js" defer></script>
+  </body>
+</html>

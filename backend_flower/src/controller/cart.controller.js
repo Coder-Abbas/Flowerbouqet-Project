@@ -6,7 +6,14 @@ import Product from "../models/product.models.js";
 export const addToCart = async (req, res) => {
     try {
 
-        const { productId } = req.body;
+        const { productId, quantity = 1 } = req.body;
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            return res.status(400).json({
+                success: false,
+                message: "Quantity must be a positive integer"
+            });
+        }
 
         // Check product ID
         if (!mongoose.Types.ObjectId.isValid(productId)) {
@@ -27,10 +34,10 @@ export const addToCart = async (req, res) => {
         }
 
         // Check stock
-        if (product.stock < 1) {
+        if (product.stock < quantity) {
             return res.status(400).json({
                 success: false,
-                message: "Product is out of stock"
+                message: `Only ${product.stock} items available`
             });
         }
 
@@ -55,21 +62,21 @@ export const addToCart = async (req, res) => {
         if (existingItem) {
 
             // Prevent quantity exceeding stock
-            if (existingItem.quantity >= product.stock) {
+            if (existingItem.quantity + quantity > product.stock) {
                 return res.status(400).json({
                     success: false,
                     message: "Maximum available stock reached"
                 });
             }
 
-            existingItem.quantity += 1;
+            existingItem.quantity += quantity;
 
         } else {
 
             // Add new product
             cart.items.push({
                 product: productId,
-                quantity: 1
+                quantity
             });
         }
 

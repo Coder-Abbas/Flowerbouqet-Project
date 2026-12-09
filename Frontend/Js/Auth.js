@@ -45,9 +45,6 @@
 
   const errorMessage = document.getElementById("login-error");
 
-  const toast = document.getElementById("toast");
-  const toastMessage = document.getElementById("toast-message");
-
   if (!loginForm) return;
 
   // Show / hide password
@@ -91,17 +88,7 @@
 
   // Toast notification
   function showToast(message) {
-    toastMessage.textContent = message;
-
-    toast.classList.remove(
-      "translate-x-[120%]",
-      "opacity-0"
-    );
-
-    toast.classList.add(
-      "translate-x-0",
-      "opacity-100"
-    );
+    window.showToast(message);
   }
 
   // Login form submission
@@ -204,11 +191,6 @@
     const registerButton = document.getElementById("register-button");
     const togglePassword = document.getElementById("toggle-register-password");
 
-    const toast = document.getElementById("register-toast");
-    const toastMessage = document.getElementById("register-toast-message");
-
-    let toastTimer;
-
     // Show / hide password
     togglePassword.addEventListener("click", () => {
         const isPassword = passwordInput.type === "password";
@@ -227,29 +209,7 @@
 
     // Toast notification
     function showToast(message, type = "error") {
-        clearTimeout(toastTimer);
-
-        toastMessage.textContent = message;
-
-        // Remove previous colors
-        toast.classList.remove("bg-[#0f3828]", "bg-red-600");
-
-        // Set toast color
-        if (type === "success") {
-            toast.classList.add("bg-[#0f3828]");
-        } else {
-            toast.classList.add("bg-red-600");
-        }
-
-        // Show toast
-        toast.classList.remove("translate-x-[120%]", "opacity-0");
-        toast.classList.add("translate-x-0", "opacity-100");
-
-        // Hide after 3.5 seconds
-        toastTimer = setTimeout(() => {
-            toast.classList.add("translate-x-[120%]", "opacity-0");
-            toast.classList.remove("translate-x-0", "opacity-100");
-        }, 3500);
+        window.showToast(message, type);
     }
 
     // Extract message from different backend response formats

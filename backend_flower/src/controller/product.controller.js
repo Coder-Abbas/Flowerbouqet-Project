@@ -212,6 +212,38 @@ const SingleProduct = async (req, res) => {
     }
 };
 
+const getProductBySlug = async (req, res) => {
+    try {
+        const slug = req.params.slug.toLocaleLowerCase();
+        const products = await Product.find({ isActive: true });
+        const product = products.find((item) =>
+            item.name
+                .normalize("NFKD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLocaleLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "") === slug
+        );
+
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: product
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 
 
 const searchProducts = async (req, res) => {
@@ -340,6 +372,7 @@ const getHomeSections = async (req, res) => {
 export {
 getAllProducts,
 SingleProduct,
+getProductBySlug,
 searchProducts,
 getHomeSections
 }

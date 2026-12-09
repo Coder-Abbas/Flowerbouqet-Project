@@ -1,5 +1,6 @@
 (() => {
     const API_URL = "http://localhost:3000/api/v1/products/home-sections";
+    const PRODUCT_PAGE_URL = "http://localhost:3000/product";
     const WHATSAPP_NUMBER = "923XXXXXXXXX";
     const template = document.getElementById("product-card-template");
 
@@ -11,6 +12,16 @@
 
     function formatPrice(price) {
         return `Rs ${Number(price).toLocaleString("en-PK")}`;
+    }
+
+    function getProductPageUrl(product) {
+        const slug = (product.name || "product")
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        return `${PRODUCT_PAGE_URL}/${encodeURIComponent(slug)}?id=${encodeURIComponent(product._id)}`;
     }
 
     function createCard(product, isGrid = false) {
@@ -30,11 +41,25 @@
                 "basis-full",
                 "sm:basis-[calc(25%_-_1.125rem)]"
             );
+        } else {
+            card.classList.add(
+                "shrink-0",
+                "basis-full",
+                "sm:basis-[calc(25%_-_1.125rem)]"
+            );
         }
 
         card.querySelector("[data-product-name]").textContent = name;
+        const productUrl = getProductPageUrl(product);
+        card.querySelector("[data-product-image-link]").href = productUrl;
+        card.querySelector("[data-product-title-link]").href = productUrl;
         card.querySelector("[data-product-price]").textContent = formatPrice(price);
-        card.querySelector("[data-add-to-cart]").dataset.productId = product._id;
+        const addButton = card.querySelector("[data-add-to-cart]");
+        addButton.dataset.productId = product._id;
+        if (Number(product.stock) < 1) {
+            addButton.disabled = true;
+            addButton.textContent = "Out of Stock";
+        }
 
         image.alt = name;
         image.addEventListener("error", () => {

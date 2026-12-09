@@ -2,6 +2,7 @@ import express from "express";
 import {
     getAllProducts,
     SingleProduct,
+    getProductBySlug,
     searchProducts,
     getHomeSections
 } from "../controller/product.controller.js";
@@ -23,6 +24,26 @@ const router = express.Router();
  *         description: Internal server error
  */
 router.get("/Allproducts", getAllProducts);
+
+/**
+ * @swagger
+ * /products/slug/{slug}:
+ *   get:
+ *     summary: Get a product by its title slug
+ *     tags: [Products]
+ *     parameters:
+ *       - in: path
+ *         name: slug
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Product details retrieved successfully
+ *       404:
+ *         description: Product not found
+ */
+router.get("/slug/:slug", getProductBySlug);
 /**
  * @swagger
  * /product/{id}:

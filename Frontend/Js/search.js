@@ -222,7 +222,7 @@ const searchProducts = async (keyword) => {
 
         searchResults.innerHTML = "";
 
-        const message = document.createElement("p");
+        const message = document.createElement("div");
 
         message.className = "p-4 text-sm text-red-500";
 
@@ -248,7 +248,7 @@ const displaySearchResults = (products) => {
     // No products
     if (!Array.isArray(products) || products.length === 0) {
 
-        const message = document.createElement("p");
+        const message = document.createElement("div");
 
         message.className = "p-4 text-sm text-gray-500";
 
@@ -267,7 +267,15 @@ const displaySearchResults = (products) => {
 
         const item = document.createElement("a");
 
-        item.href = `product-details.html?id=${encodeURIComponent(product._id)}`;
+        const slug = (product.name || "product")
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        item.href =
+            `http://localhost:3000/product/${encodeURIComponent(slug)}` +
+            `?id=${encodeURIComponent(product._id)}`;
 
         item.className =
             "flex items-center gap-3 p-3 border-b border-gray-100 hover:bg-gray-50 transition";
