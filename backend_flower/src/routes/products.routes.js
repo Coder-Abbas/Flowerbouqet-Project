@@ -7,7 +7,7 @@ import {
 } from "../controller/product.controller.js";
 
 
-const router = express();
+const router = express.Router();
 
 /**
  * @swagger
