@@ -2,12 +2,7 @@ import app from './src/app.js';
 import dotenv from 'dotenv';
 dotenv.config();
 import connectDB from './src/config/db.config.js';
-import swaggerUi from 'swagger-ui-express';
-import swaggerSpec from './src/config/swagger.config.js';
 
-
-
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 connectDB()
 .then(()=>{
