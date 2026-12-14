@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import GenerateToken from "../utils/GenToken.js";
 
 
+
 const Register = async (req, res) =>{
     
     try{
