@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Products | Flower Bouquet Shop</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  </head>
+  <body class="min-h-screen bg-[#f5f5fb] text-[#18203f]">
+    <aside class="flex flex-col gap-3 bg-[#1d2547] px-4 py-3 text-white sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:fixed md:inset-y-0 md:left-0 md:z-20 md:w-[180px] md:flex-nowrap md:flex-col md:items-stretch md:justify-start md:px-3 md:py-5">
+      <a href="/Admin/index.html" class="flex items-center">
+        <img src="/images/flowerbouquetshop-logo-light-300x103.webp" alt="Flower Bouquet Shop Admin Panel" class="w-36 object-contain" />
+      </a>
+      <nav class="flex flex-wrap gap-1 md:mt-7 md:flex-col" aria-label="Admin sections">
+        <a href="/Admin/index.html" class="rounded-lg px-3 py-2 text-sm hover:bg-white/10"><i class="fa-solid fa-house mr-2 w-4"></i>Dashboard</a>
+        <a href="/Admin/users.html" class="rounded-lg px-3 py-2 text-sm hover:bg-white/10"><i class="fa-solid fa-users mr-2 w-4"></i>Users</a>
+        <a href="/Admin/products.html" aria-current="page" class="rounded-lg bg-violet-600 px-3 py-2 text-sm text-white"><i class="fa-solid fa-box-open mr-2 w-4"></i>Products</a>
+        <button id="logout-button" type="button" class="cursor-pointer rounded-lg px-3 py-2 text-left text-sm hover:bg-white/10"><i class="fa-solid fa-right-from-bracket mr-2 w-4"></i>Logout</button>
+      </nav>
+    </aside>
+
+    <main class="min-w-0 p-4 sm:p-6 md:ml-[180px] lg:p-7">
+      <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold sm:text-3xl"><i class="fa-solid fa-box-open mr-2 text-violet-700"></i>Products</h1>
+          <p class="mt-1 text-sm text-slate-500">Add and manage products in your shop.</p>
+        </div>
+        <div class="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm">
+          <i class="fa-solid fa-circle-user text-indigo-700"></i>
+          <span id="admin-name" class="max-w-40 truncate font-semibold">Admin</span>
+        </div>
+      </header>
+
+      <p id="page-status" class="mb-4 hidden rounded-lg border px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+
+      <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div>
+            <h2 class="font-bold">All Products</h2>
+            <p class="mt-1 text-xs text-slate-500"><span id="products-count">0</span> products</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label>
+              <span class="sr-only">Search products</span>
+              <input id="product-search" type="search" placeholder="Search products..." class="w-40 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-violet-400 sm:w-56" />
+            </label>
+            <label>
+              <span class="sr-only">Filter by category</span>
+              <select id="category-filter" class="max-w-40 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">
+                <option value="">All Categories</option>
+              </select>
+            </label>
+            <button id="add-product-button" type="button" class="cursor-pointer rounded-lg bg-[#7545c1] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6335ac]">
+              <i class="fa-solid fa-plus mr-1"></i>Add Product
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1180px] text-left text-sm">
+            <thead class="bg-[#f0f1f8] text-[#18203f]">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Image</th>
+                <th class="px-4 py-3 font-semibold">Product Name</th>
+                <th class="px-4 py-3 font-semibold">Category</th>
+                <th class="px-4 py-3 font-semibold">Price</th>
+                <th class="px-4 py-3 font-semibold">Stock</th>
+                <th class="px-4 py-3 font-semibold">Status</th>
+                <th class="px-4 py-3 text-right font-semibold">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-table" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="view-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="view-title">
+      <section class="w-full max-w-md rounded-xl bg-white p-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 id="view-title" class="font-bold">Product Details</h2>
+          <button type="button" data-close-view class="cursor-pointer rounded p-1 text-lg text-slate-500 hover:bg-slate-100" aria-label="Close product details"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="mt-4 flex h-36 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+          <img id="view-image" alt="" class="hidden h-full w-full object-contain" />
+          <i id="view-image-placeholder" class="fa-solid fa-seedling text-5xl text-violet-300"></i>
+        </div>
+        <h3 id="view-name" class="mt-4 text-lg font-bold"></h3>
+        <p id="view-category" class="mt-1 text-sm text-slate-500"></p>
+        <p id="view-description" class="mt-4 whitespace-pre-wrap text-sm leading-6"></p>
+        <dl class="mt-4 space-y-3 border-t border-slate-100 pt-4 text-sm">
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Price</dt><dd id="view-price"></dd></div>
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Old Price</dt><dd id="view-old-price"></dd></div>
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Stock</dt><dd id="view-stock"></dd></div>
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Tags</dt><dd id="view-tags"></dd></div>
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Best Seller</dt><dd id="view-best-seller"></dd></div>
+          <div class="grid grid-cols-[130px_1fr] gap-2"><dt class="text-slate-500">Store Status</dt><dd id="view-status"></dd></div>
+        </dl>
+        <div class="mt-5 flex justify-end gap-2">
+          <button id="view-edit-button" type="button" class="cursor-pointer rounded-lg border border-violet-400 px-4 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-50"><i class="fa-solid fa-pen-to-square mr-1"></i>Edit</button>
+          <button id="view-delete-button" type="button" class="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"><i class="fa-solid fa-trash mr-1"></i>Delete</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="form-modal" class="fixed inset-0 z-30 hidden items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="form-title">
+      <section class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h2 id="form-title" class="text-lg font-bold">Add Product</h2>
+          <button type="button" data-close-form class="cursor-pointer rounded p-1 text-lg text-slate-500 hover:bg-slate-100" aria-label="Close form"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="product-form" class="mt-4 grid gap-3 sm:grid-cols-2">
+          <label class="text-sm font-medium">Product Name
+            <input name="name" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium">Category
+            <input name="category" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium">Price
+            <input name="price" type="number" min="0" step="0.01" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium">Old Price
+            <input name="oldPrice" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium">Stock
+            <input name="stock" type="number" min="0" step="1" value="0" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium">Tags (comma separated)
+            <input name="tags" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+          </label>
+          <label class="text-sm font-medium sm:col-span-2">Description
+            <textarea name="description" rows="3" required class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"></textarea>
+          </label>
+          <label class="text-sm font-medium">Upload image
+            <input id="product-image-file" name="image-file" type="file" accept="image/*" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs" />
+            <span class="mt-1 block text-xs text-slate-500">Image file, up to 5 MB.</span>
+          </label>
+          <label class="text-sm font-medium">Or image URL
+            <input id="product-image-url" name="image-url" type="url" placeholder="https://..." class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2" />
+            <span id="image-help" class="mt-1 block text-xs text-slate-500">Choose a file or enter an image URL.</span>
+          </label>
+          <div id="form-image-preview" class="hidden items-center gap-3 sm:col-span-2">
+            <img id="form-image" alt="" class="h-16 w-16 rounded-lg object-cover" />
+            <span class="text-xs text-slate-500">Current product image</span>
+          </div>
+          <label class="flex items-center gap-2 text-sm"><input name="isBestSeller" type="checkbox" class="h-4 w-4 accent-violet-600" />Best Seller</label>
+          <label id="active-field" class="hidden flex items-center gap-2 text-sm"><input name="isActive" type="checkbox" class="h-4 w-4 accent-violet-600" />Active Product</label>
+          <p id="form-error" class="hidden text-sm text-red-600 sm:col-span-2" role="alert"></p>
+          <div class="flex justify-end gap-2 sm:col-span-2">
+            <button type="button" data-close-form class="cursor-pointer rounded-lg border px-4 py-2 text-sm">Cancel</button>
+            <button type="submit" class="cursor-pointer rounded-lg bg-[#7545c1] px-4 py-2 text-sm font-semibold text-white">Save Product</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div id="delete-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/40 p-4" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+      <section class="w-full max-w-xs rounded-xl bg-white p-4 text-center shadow-2xl">
+        <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-lg text-red-600"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <h2 id="delete-title" class="mt-3 text-lg font-bold">Delete Product?</h2>
+        <p id="delete-message" class="mt-2 text-sm text-slate-500"></p>
+        <div class="mt-5 flex justify-center gap-3">
+          <button type="button" data-close-delete class="cursor-pointer rounded-lg border px-5 py-2 text-sm">Cancel</button>
+          <button id="confirm-delete" type="button" class="cursor-pointer rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete</button>
+        </div>
+      </section>
+    </div>
+    <script src="./products.js" defer></script>
+  </body>
+</html>

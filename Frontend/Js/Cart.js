@@ -128,6 +128,11 @@
             error.status = 401;
             throw error;
         }
+        if (response.status === 403) {
+            const error = new Error(fallbackMessage);
+            error.status = 403;
+            throw error;
+        }
         if (!response.ok || result.success === false) {
             throw new Error(result.message || fallbackMessage);
         }
@@ -138,6 +143,11 @@
         const response = await fetch(CART_URL, { credentials: "include" });
         if (response.status === 401) {
             renderCart([], true);
+            setHeaderCart();
+            return;
+        }
+        if (response.status === 403) {
+            renderCart([]);
             setHeaderCart();
             return;
         }

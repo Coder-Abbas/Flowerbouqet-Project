@@ -10,7 +10,7 @@ import {
 
 import protect from "../middlewares/auth.middleware.js";
 
-const router = express();
+const router = express.Router();
 router.use(protect);
 
 

@@ -1,6 +1,6 @@
-// Logout
 (() => {
   const logoutButton = document.getElementById("header-logout-btn");
+  const API_URL = "http://localhost:3000/api/v1/auth";
 
   if (!logoutButton) return;
 
@@ -8,44 +8,51 @@
     logoutButton.disabled = true;
 
     try {
-      const response = await fetch(
-        "http://localhost:3000/api/v1/auth/logout",
-        {
-          method: "POST",
-          credentials: "include",
-        }
-      );
+      const response = await fetch(`${API_URL}/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
 
       if (!response.ok) {
         throw new Error(`Logout failed with status ${response.status}`);
       }
+
+      document.dispatchEvent(new Event("auth:logged-out"));
     } catch (error) {
       console.error("Could not complete server logout:", error);
+      window.showToast("Could not log out. Please try again.", "error");
     } finally {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      document.dispatchEvent(new Event("auth:logged-out"));
+      logoutButton.disabled = false;
     }
   });
 })();
 
-// Login 
 (() => {
-  const API_URL = "http://localhost:3000/api/v1/auth/login";
+  const API_URL = "http://localhost:3000/api/v1/auth";
 
   const loginForm = document.getElementById("login-form");
+  if (!loginForm) return;
+
   const emailInput = document.getElementById("login-username");
   const passwordInput = document.getElementById("login-password");
-
   const togglePassword = document.getElementById("toggle-password");
-
   const loginButton = document.getElementById("login-button");
   const buttonText = document.getElementById("login-button-text");
-
-
   const errorMessage = document.getElementById("login-error");
 
-  if (!loginForm) return;
+  // The server cookie keeps the user logged in between page loads.
+  fetch(`${API_URL}/me`, { credentials: "include" })
+    .then(async (response) => {
+      if (response.ok) {
+        const result = await response.json();
+        if (result.success && result.data) {
+          window.location.href = "/index.html";
+        }
+      }
+    })
+    .catch((error) => {
+      console.error("Could not check login status:", error);
+    });
 
   // Show / hide password
   togglePassword.addEventListener("click", () => {
@@ -83,25 +90,20 @@
       ? "Logging In..."
       : "Log In";
 
-    // loader.classList.toggle("hidden", !isLoading);
   }
 
-  // Toast notification
   function showToast(message) {
     window.showToast(message);
   }
 
-  // Login form submission
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     hideError();
 
-    // Get input values
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
-    // Validate before showing loader
     if (!email || !password) {
       showError("Please enter your email and password.");
       return;
@@ -114,10 +116,9 @@
     }
 
     try {
-      // Show loader only after valid submission
       setLoading(true);
 
-      const response = await fetch(API_URL, {
+      const response = await fetch(`${API_URL}/login`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -137,32 +138,10 @@
         );
       }
 
-      // Save authentication token
-      const token =
-        data.token ||
-        data.data?.token ||
-        data.accessToken ||
-        data.data?.accessToken;
-
-      const user =
-        data.user ||
-        data.data?.user ||
-        data.data;
-
-      if (token) {
-        localStorage.setItem("token", token);
-      }
-
-      if (user) {
-        localStorage.setItem("user", JSON.stringify(user));
-      }
-
-      // Show success toast
       showToast("Login successful! Welcome back.");
 
-      // Redirect after showing toast
       setTimeout(() => {
-        window.location.href = "index.html";
+        window.location.href = "/index.html";
       }, 1500);
 
     } catch (error) {
@@ -309,7 +288,7 @@
 
             // Redirect to login
             setTimeout(() => {
-                window.location.href = "login.html";
+                window.location.href = "/login.html";
             }, 1800);
 
         } catch (error) {

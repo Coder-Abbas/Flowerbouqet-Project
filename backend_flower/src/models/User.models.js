@@ -1,9 +1,9 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: true,
+        required: true
     },
     email: {
         type: String,
@@ -11,21 +11,20 @@ const UserSchema = new mongoose.Schema({
         unique: true,
         trim: true,
         lowercase: true
-
     },
     password: {
         type: String,
         required: true,
-        private: true, // do not return password on queries
+        select: false // hide password in queries
     },
-    Role: {
+    role: {
         type: String,
-        enum: ['user', 'admin'],
-        default: 'user'
+        enum: ["user", "admin"],
+        default: "user"
     }
-},{
-   timestamps: true
-})
+}, {
+    timestamps: true
+});
 
-const User = mongoose.model('User', UserSchema);
+const User = mongoose.model("User", UserSchema);
 export default User;

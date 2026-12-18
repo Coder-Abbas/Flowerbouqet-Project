@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Flower Bouquet Shop</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-gray-100 px-4">
+    <main class="w-full max-w-md rounded-xl bg-white p-8 shadow">
+      <img src="/images/flowerbouquetshop-logo.webp" alt="Flower Bouquet Shop" class="mb-5 w-48 object-contain" />
+      <a href="/index.html" class="text-sm text-green-800 hover:underline">Back to shop</a>
+      <h1 class="mt-5 text-2xl font-bold text-gray-900">Admin login</h1>
+      <p class="mt-2 text-sm text-gray-600">Sign in with an admin account to manage the shop.</p>
+
+      <p id="login-error" class="mt-4 hidden rounded bg-red-50 p-3 text-sm text-red-700" role="alert"></p>
+
+      <form id="admin-login-form" class="mt-5 space-y-4">
+        <label class="block text-sm font-medium text-gray-700">
+          Email
+          <input id="email" name="email" type="email" required autocomplete="username"
+            class="mt-1 w-full rounded border border-gray-300 px-3 py-2 outline-none focus:border-green-700" />
+        </label>
+        <label class="block text-sm font-medium text-gray-700">
+          Password
+          <input id="password" name="password" type="password" required autocomplete="current-password"
+            class="mt-1 w-full rounded border border-gray-300 px-3 py-2 outline-none focus:border-green-700" />
+        </label>
+        <button id="login-button" type="submit"
+          class="w-full rounded bg-green-900 px-4 py-2 font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60">
+          Log in
+        </button>
+      </form>
+    </main>
+    <script src="./login.js" defer></script>
+  </body>
+</html>

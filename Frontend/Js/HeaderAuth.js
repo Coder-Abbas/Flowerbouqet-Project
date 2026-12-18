@@ -1,4 +1,5 @@
 (() => {
+    const API_URL = "http://localhost:3000/api/v1/auth/me";
     const loginLink = document.getElementById("header-login-link");
     const userMenu = document.getElementById("header-user-menu");
 
@@ -10,48 +11,43 @@
     // If this page does not contain the header, stop.
     if (!loginLink || !userMenu) return;
 
-    // Check login status
-    function updateHeader() {
-        const token = localStorage.getItem("token");
-        const storedUser = localStorage.getItem("user");
-
-        let user = null;
-
-        try {
-            user = storedUser ? JSON.parse(storedUser) : null;
-        } catch (error) {
-            console.error("Invalid user data in localStorage:", error);
-        }
-
-        if (token || user) {
-            // User is logged in
+    function updateHeader(user) {
+        if (user) {
             loginLink.classList.add("hidden");
             userMenu.classList.remove("hidden");
 
-            // Support common user response structures
-            const name =
-                user?.name ||
-                user?.fullName ||
-                user?.data?.name ||
-                "My Account";
-
-            userNameElement.textContent = name;
-
+            userNameElement.textContent = user.name || "My Account";
         } else {
-            // User is logged out
             loginLink.classList.remove("hidden");
             userMenu.classList.add("hidden");
 
             dropdown.classList.add("hidden");
-            dropdownButton.setAttribute("aria-expanded", "false");
+            dropdownButton?.setAttribute("aria-expanded", "false");
             dropdownArrow.classList.remove("rotate-180");
         }
     }
 
-    document.addEventListener("auth:logged-out", updateHeader);
+    async function checkLoginStatus() {
+        try {
+            const response = await fetch(API_URL, { credentials: "include" });
+            if (!response.ok) {
+                updateHeader(null);
+                return;
+            }
+
+            const result = await response.json();
+            updateHeader(result.success ? result.data : null);
+        } catch (error) {
+            console.error("Could not check login status:", error);
+            updateHeader(null);
+        }
+    }
+
+    document.addEventListener("auth:logged-out", () => updateHeader(null));
+    checkLoginStatus();
 
     // Open / close dropdown
-    dropdownButton.addEventListener("click", (event) => {
+    dropdownButton?.addEventListener("click", (event) => {
         event.stopPropagation();
 
         const isHidden = dropdown.classList.contains("hidden");
@@ -70,7 +66,7 @@
     document.addEventListener("click", (event) => {
         if (!userMenu.contains(event.target)) {
             dropdown.classList.add("hidden");
-            dropdownButton.setAttribute("aria-expanded", "false");
+            dropdownButton?.setAttribute("aria-expanded", "false");
             dropdownArrow.classList.remove("rotate-180");
         }
     });
@@ -79,12 +75,8 @@
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             dropdown.classList.add("hidden");
-            dropdownButton.setAttribute("aria-expanded", "false");
+            dropdownButton?.setAttribute("aria-expanded", "false");
             dropdownArrow.classList.remove("rotate-180");
         }
     });
-
-    // Run when page loads
-    updateHeader();
-
 })();

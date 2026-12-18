@@ -74,6 +74,13 @@ const login = async (req, res) => {
             });
         }
 
+        if (user.role === "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Admin accounts must use the admin panel"
+            });
+        }
+
         // 4. Generate JWT
         const token = GenerateToken(user._id);
 

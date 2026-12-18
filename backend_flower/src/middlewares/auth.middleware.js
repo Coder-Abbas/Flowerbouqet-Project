@@ -31,6 +31,13 @@ const protect = async (req, res, next) => {
             });
         }
 
+        if (user.role === "admin") {
+            return res.status(403).json({
+                success: false,
+                message: "Access denied"
+            });
+        }
+
         // 4. Attach user to request
         req.user = user;
 
