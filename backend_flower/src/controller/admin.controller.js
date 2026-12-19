@@ -30,6 +30,7 @@ const sendError = (res, error) => {
 // Take only the product fields we allow
 const getProductData = (body = {}) => {
     const fields = ["name", "description", "price", "oldPrice", "image", "category", "tags", "isBestSeller", "isActive", "stock"];
+
     const data = {};
 
     for (const field of fields) {
@@ -168,7 +169,7 @@ export const adminDeleteUser = async (req, res) => {
         const user = await User.findByIdAndDelete(req.params.id);
         if (!user) return res.status(404).json({ success: false, message: "User not found" });
 
-        res.status(204).end();
+        res.status(204).json({ success: true, message: "User deleted successfully", data: user }); ;
     } catch (error) {
         sendError(res, error);
     }

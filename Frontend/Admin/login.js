@@ -18,6 +18,12 @@ async function checkLogin() {
     });
 
     if (response.ok) {
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        const text = await response.text();
+        console.error("Non-JSON response:", text.slice(0, 200));
+        return;
+      }
       const result = await response.json();
       if (result.success && result.data.role === "admin") {
         window.location.replace("/Admin/index.html");
@@ -45,6 +51,13 @@ loginForm.addEventListener("submit", async (event) => {
         password: document.getElementById("password").value,
       }),
     });
+    const contentType = response.headers.get("content-type");
+    if (!contentType || !contentType.includes("application/json")) {
+      const text = await response.text();
+      throw new Error(
+        `Server returned non-JSON response (${response.status} ${response.statusText}). ${text.slice(0, 200)}`
+      );
+    }
     const result = await response.json();
 
     if (!response.ok || !result.success) {
@@ -54,6 +67,13 @@ loginForm.addEventListener("submit", async (event) => {
     const sessionResponse = await fetch(`${API_URL}/getMe`, {
       credentials: "include",
     });
+    const sessionContentType = sessionResponse.headers.get("content-type");
+    if (!sessionContentType || !sessionContentType.includes("application/json")) {
+      const text = await sessionResponse.text();
+      throw new Error(
+        `Server returned non-JSON response (${sessionResponse.status} ${sessionResponse.statusText}). ${text.slice(0, 200)}`
+      );
+    }
     const session = await sessionResponse.json();
 
     if (

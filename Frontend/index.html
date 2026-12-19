@@ -9,6 +9,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <style>
+      button{
+        cursor: pointer;
+      }
+    </style>
   </head>
 
   <body class="overflow-x-hidden bg-white">
@@ -37,7 +42,7 @@
             <!-- Search Input -->
             <div
               id="desktop-search-box"
-              class="w-0 opacity-0 invisible overflow-hidden transition-all duration-300 ease-in-out"
+              class="w-0 opacity-0 invisible cursor-pointer overflow-hidden transition-all duration-300 ease-in-out"
             >
               <div class="relative w-[320px] max-w-[40vw]">
                 <input
@@ -53,7 +58,7 @@
                   id="desktop-search-close"
                   type="button"
                   aria-label="Close search"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-green-700 text-lg"
+                  class="absolute cursor-pointer right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-green-700 text-lg"
                 >
                   <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -1122,7 +1127,7 @@
             class="w-36 h-12"
           />
         </a>
-        <button id="close-cart" type="button">
+        <button id="close-cart" type="button" class="cursor-pointer">
           <i class="fa-solid fa-xmark text-2xl"></i>
         </button>
       </div>

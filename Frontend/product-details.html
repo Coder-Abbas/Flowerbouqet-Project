@@ -9,6 +9,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <style>
+      button{
+        cursor: pointer;
+      }
+    </style>
   </head>
   <body class="overflow-x-hidden bg-[#f7f8f7] text-gray-800">
     <header class="bg-[#0f3828] px-4 py-2 text-white">
@@ -87,11 +92,11 @@
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <div class="inline-flex h-12 w-fit items-center overflow-hidden rounded-md border border-gray-300 bg-white">
-              <button id="quantity-decrease" type="button" aria-label="Decrease quantity" disabled class="h-full w-11 text-lg hover:bg-gray-100 disabled:opacity-40">−</button>
+              <button id="quantity-decrease" type="button" aria-label="Decrease quantity" disabled class="h-full w-11 text-lg hover:bg-gray-100 cursor-pointer disabled:opacity-40">−</button>
               <output id="product-quantity" class="w-10 text-center" aria-live="polite">1</output>
-              <button id="quantity-increase" type="button" aria-label="Increase quantity" disabled class="h-full w-11 text-lg hover:bg-gray-100 disabled:opacity-40">+</button>
+              <button id="quantity-increase" type="button" aria-label="Increase quantity" disabled class="h-full w-11 text-lg hover:bg-gray-100 cursor-pointer disabled:opacity-40">+</button>
             </div>
-            <button id="product-add-to-cart" data-add-to-cart type="button" class="h-12 flex-1 rounded-md bg-[#0f3828] px-5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[#19583e] disabled:cursor-not-allowed disabled:opacity-60">
+            <button id="product-add-to-cart" data-add-to-cart type="button" class="h-12 flex-1 rounded-md bg-[#0f3828] px-5 text-sm font-bold cursor-pointer uppercase tracking-wide text-white transition hover:bg-[#19583e] disabled:cursor-not-allowed disabled:opacity-60">
               Add To Cart
             </button>
           </div>
