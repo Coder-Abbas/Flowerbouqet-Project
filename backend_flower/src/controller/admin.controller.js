@@ -29,7 +29,7 @@ const sendError = (res, error) => {
 
 // Take only the product fields we allow
 const getProductData = (body = {}) => {
-    const fields = ["name", "description", "price", "oldPrice", "image", "category", "tags", "isBestSeller", "isActive", "stock"];
+    const fields = ["name", "description", "price", "oldPrice", "salePrice", "image", "category", "tags", "isBestSeller", "isActive", "stock"];
 
     const data = {};
 
@@ -43,7 +43,7 @@ const getProductData = (body = {}) => {
     return data;
 };
 
-const hasNegativeNumber = (data) => data.price < 0 || data.oldPrice < 0 || data.stock < 0;
+const hasNegativeNumber = (data) => data.price < 0 || data.oldPrice < 0 || data.salePrice < 0 || data.stock < 0;
 
 // ================= AUTH =================
 
@@ -233,18 +233,33 @@ export const adminCreateProduct = async (req, res) => {
             });
         }
 
+        // Create product object with sale price logic
+        let productPrice = data.price;
+        let productOldPrice = data.oldPrice;
+        let productSalePrice = data.salePrice;
+
+        // If sale price is provided and is less than current price, apply sale
+        if (productSalePrice !== undefined && productSalePrice > 0) {
+            if (productSalePrice < productPrice) {
+                productOldPrice = productPrice;  // Save current price as old price
+                productPrice = productSalePrice; // Set new sale price
+                productSalePrice = undefined;    // Clear salePrice as it's now applied
+            }
+        }
+
         // Create product object
         const product = new Product({
             name: data.name,
             description: data.description,
-            price: data.price,
-            oldPrice: data.oldPrice,
+            price: productPrice,
+            oldPrice: productOldPrice,
             category: data.category,
             stock: data.stock ?? 0,
             tags: data.tags ?? [],
             isBestSeller: data.isBestSeller ?? false,
-            isActive: false,
-            image: image.trim()
+            isActive: (data.stock ?? 0) > 0,
+            image: image.trim(),
+            salePrice: productSalePrice
         });
 
         // Save product in MongoDB
@@ -281,8 +296,34 @@ export const adminUpdateProduct = async (req, res) => {
             return res.status(404).json({ success: false, message: "Product not found" });
         }
 
+        // Handle sale price logic during update
+        let productPrice = data.price;
+        let productOldPrice = data.oldPrice;
+        let productSalePrice = data.salePrice;
+
+        // If sale price is provided and is less than current price, apply sale
+        if (productSalePrice !== undefined && productSalePrice > 0) {
+            if (productSalePrice < productPrice) {
+                productOldPrice = productPrice;  // Save current price as old price
+                productPrice = productSalePrice; // Set new sale price
+                productSalePrice = undefined;    // Clear salePrice as it's now applied
+            }
+        }
+
         const oldImage = product.image;
-        product.set(data);
+        product.set({
+            name: data.name,
+            description: data.description,
+            price: productPrice,
+            oldPrice: productOldPrice,
+            category: data.category,
+            stock: data.stock ?? product.stock,
+            tags: data.tags ?? product.tags,
+            isBestSeller: data.isBestSeller ?? product.isBestSeller,
+            isActive: (data.stock ?? product.stock) > 0,
+            image: data.image !== undefined ? data.image : product.image,
+            salePrice: productSalePrice
+        });
         if (req.file) product.image = productImageUrl(req.file.filename);
 
         try {

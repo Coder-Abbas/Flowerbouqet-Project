@@ -29,6 +29,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan('dev'));
 
+// API routes - must be before admin middleware for proper routing
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/products", productRoutes);
+app.use("/api/v1/cart", cartRoutes);
+app.use("/api/v1/admin", adminRoutes);
+
+// Admin middleware
 app.use("/Admin", (req, res, next) => {
     const page = req.path.toLowerCase();
     if (page === "/login.html") return next();
@@ -42,11 +49,6 @@ app.use(express.static(frontendDirectory));
 app.use('/uploads', express.static(path.dirname(PRODUCT_UPLOAD_DIRECTORY)));
 
 
-
-app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/products", productRoutes);
-app.use("/api/v1/cart", cartRoutes);
-app.use("/api/v1/admin", adminRoutes);
 
 app.get("/health", (req, res) =>{
     res.status(200).json({ message: "Server is healthy" });

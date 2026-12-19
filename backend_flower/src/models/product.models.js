@@ -51,6 +51,11 @@ const ProductSchema = new mongoose.Schema({
         default: true
     },
 
+    salePrice: {
+        type: Number,
+        default: null
+    },
+
     stock: {
         type: Number,
         default: 0

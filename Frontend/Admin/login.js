@@ -17,17 +17,21 @@ async function checkLogin() {
       credentials: "include",
     });
 
-    if (response.ok) {
-      const contentType = response.headers.get("content-type");
-      if (!contentType || !contentType.includes("application/json")) {
-        const text = await response.text();
-        console.error("Non-JSON response:", text.slice(0, 200));
-        return;
-      }
-      const result = await response.json();
-      if (result.success && result.data.role === "admin") {
-        window.location.replace("/Admin/index.html");
-      }
+    if (!response.ok) {
+      // Not logged in yet; stay on the login page.
+      return;
+    }
+
+    const contentType = response.headers.get("content-type");
+    if (!contentType || !contentType.includes("application/json")) {
+      const text = await response.text();
+      console.error("Non-JSON response:", text.slice(0, 200));
+      return;
+    }
+
+    const result = await response.json();
+    if (result && result.success && result.data && result.data.role === "admin") {
+      window.location.replace("/Admin/index.html");
     }
   } catch (error) {
     console.error("Could not check admin login:", error);
@@ -58,10 +62,10 @@ loginForm.addEventListener("submit", async (event) => {
         `Server returned non-JSON response (${response.status} ${response.statusText}). ${text.slice(0, 200)}`
       );
     }
-    const result = await response.json();
+    const output = await response.json();
+    if(!response.ok || !output.success) {
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || "Could not log in.");
+      throw new Error(output.message || "Could not log in.");
     }
 
     const sessionResponse = await fetch(`${API_URL}/getMe`, {
@@ -75,13 +79,12 @@ loginForm.addEventListener("submit", async (event) => {
       );
     }
     const session = await sessionResponse.json();
-
-    if (
-      !sessionResponse.ok ||
+  if(!sessionResponse.ok ||
       !session.success ||
       !session.data ||
       session.data.role !== "admin"
     ) {
+
       throw new Error(session.message || "Admin session was not saved. Please try again.");
     }
 
