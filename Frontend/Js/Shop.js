@@ -188,16 +188,20 @@
         addButton.disabled = outOfStock;
         addButton.textContent = outOfStock ? "Out of Stock" : "Add To Cart";
 
-        const hasSale =
+        const discountPercentage = Number(product.discountPercentage || 0);
+        const hasDiscount = discountPercentage > 0 && discountPercentage <= 100;
+        const hasLegacySale =
             product.oldPrice !== null &&
             product.oldPrice !== undefined &&
             Number(product.oldPrice) > price;
 
-        if (hasSale) {
-            const oldPrice = card.querySelector("[data-old-price]");
-            oldPrice.textContent = formatPrice(product.oldPrice);
-            oldPrice.hidden = false;
-            card.querySelector("[data-sale-badge]").hidden = false;
+        if (hasDiscount || hasLegacySale) {
+            const oldPriceEl = card.querySelector("[data-old-price]");
+            const badgeEl = card.querySelector("[data-sale-badge]");
+            oldPriceEl.textContent = formatPrice(product.oldPrice ?? price);
+            badgeEl.textContent = hasDiscount ? `${discountPercentage}% OFF` : "Sale!";
+            oldPriceEl.hidden = false;
+            badgeEl.hidden = false;
         }
 
         image.alt = name;

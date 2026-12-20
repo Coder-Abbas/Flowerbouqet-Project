@@ -23,6 +23,13 @@ const ProductSchema = new mongoose.Schema({
         default: null
     },
 
+    discountPercentage: {
+        type: Number,
+        default: 0,
+        min: 0,
+        max: 100
+    },
+
     image: {
         type: String,
         default: null,

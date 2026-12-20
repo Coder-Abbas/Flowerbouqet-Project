@@ -66,9 +66,14 @@
             imageFallback.classList.add("flex");
         }
 
-        if (Number(product.oldPrice) > price) {
-            document.getElementById("product-old-price").textContent = formatPrice(product.oldPrice);
+        const discountPercentage = Number(product.discountPercentage || 0);
+        const hasDiscount = discountPercentage > 0 && discountPercentage <= 100;
+        const hasLegacySale = Number(product.oldPrice) > price;
+
+        if (hasDiscount || hasLegacySale) {
+            document.getElementById("product-old-price").textContent = formatPrice(product.oldPrice ?? price);
             document.getElementById("product-old-price").hidden = false;
+            document.getElementById("product-sale-badge").textContent = hasDiscount ? `${discountPercentage}% OFF` : "Sale!";
             document.getElementById("product-sale-badge").hidden = false;
         }
 
@@ -141,9 +146,14 @@
                 fallback.classList.add("flex");
             }
 
-            if (Number(product.oldPrice) > price) {
-                card.querySelector("[data-old-price]").textContent = formatPrice(product.oldPrice);
+            const discountPercentage = Number(product.discountPercentage || 0);
+            const hasDiscount = discountPercentage > 0 && discountPercentage <= 100;
+            const hasLegacySale = Number(product.oldPrice) > price;
+
+            if (hasDiscount || hasLegacySale) {
+                card.querySelector("[data-old-price]").textContent = formatPrice(product.oldPrice ?? price);
                 card.querySelector("[data-old-price]").hidden = false;
+                card.querySelector("[data-sale-badge]").textContent = hasDiscount ? `${discountPercentage}% OFF` : "Sale!";
                 card.querySelector("[data-sale-badge]").hidden = false;
             }
 

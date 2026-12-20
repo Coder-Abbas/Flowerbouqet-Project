@@ -30,7 +30,9 @@
         const fallback = card.querySelector("[data-image-fallback]");
         const name = product.name || "Unnamed product";
         const price = Number(product.price);
-        const hasSale =
+        const discountPercentage = Number(product.discountPercentage || 0);
+        const hasDiscount = discountPercentage > 0 && discountPercentage <= 100;
+        const hasLegacySale =
             product.oldPrice !== null &&
             product.oldPrice !== undefined &&
             Number(product.oldPrice) > price;
@@ -76,10 +78,11 @@
             fallback.classList.add("flex");
         }
 
-        if (hasSale) {
+        if (hasDiscount || hasLegacySale) {
             card.querySelector("[data-old-price]").textContent =
-                formatPrice(product.oldPrice);
+                formatPrice(product.oldPrice ?? price);
             card.querySelector("[data-old-price]").hidden = false;
+            card.querySelector("[data-sale-badge]").textContent = hasDiscount ? `${discountPercentage}% OFF` : "Sale!";
             card.querySelector("[data-sale-badge]").hidden = false;
         }
 

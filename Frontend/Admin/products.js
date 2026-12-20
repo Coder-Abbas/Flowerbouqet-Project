@@ -248,8 +248,10 @@ function editProduct(product) {
 
   productForm.elements.name.value = product.name || "";
   productForm.elements.category.value = product.category || "";
-  productForm.elements.price.value = product.price ?? "";
-  productForm.elements.oldPrice.value = product.oldPrice ?? "";
+  // Price field holds the original price. If the product has an oldPrice
+  // (original price on record), show it; otherwise show the current price.
+  productForm.elements.price.value = product.oldPrice ?? product.price ?? "";
+  productForm.elements.discountPercentage.value = product.discountPercentage ?? 0;
   productForm.elements.stock.value = product.stock ?? 0;
   productForm.elements.tags.value = (product.tags || []).join(", ");
   productForm.elements.description.value = product.description || "";
@@ -298,7 +300,6 @@ async function saveProduct(event) {
   else if (imageUrl) formData.append("image", imageUrl);
   formData.set("isBestSeller", String(productForm.elements.isBestSeller.checked));
   formData.set("isActive", String(productForm.elements.isActive.checked));
-  if (!productForm.elements.oldPrice.value) formData.delete("oldPrice");
 
   try {
     const editing = Boolean(selectedProduct);

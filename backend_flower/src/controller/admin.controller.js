@@ -29,7 +29,7 @@ const sendError = (res, error) => {
 
 // Take only the product fields we allow
 const getProductData = (body = {}) => {
-    const fields = ["name", "description", "price", "oldPrice", "salePrice", "image", "category", "tags", "isBestSeller", "isActive", "stock"];
+    const fields = ["name", "description", "price", "oldPrice", "discountPercentage", "image", "category", "tags", "isBestSeller", "isActive", "stock"];
 
     const data = {};
 
@@ -43,7 +43,7 @@ const getProductData = (body = {}) => {
     return data;
 };
 
-const hasNegativeNumber = (data) => data.price < 0 || data.oldPrice < 0 || data.salePrice < 0 || data.stock < 0;
+const hasNegativeNumber = (data) => data.price < 0 || data.stock < 0;
 
 // ================= AUTH =================
 
@@ -221,6 +221,24 @@ export const adminCreateProduct = async (req, res) => {
             });
         }
 
+        // Validate price and discount percentage
+        const originalPrice = Number(data.price);
+        const discountPercentage = data.discountPercentage !== undefined ? Number(data.discountPercentage) : 0;
+
+        if (!Number.isFinite(originalPrice) || originalPrice < 0) {
+            if (req.file) {
+                await deleteProductImage(productImageUrl(req.file.filename));
+            }
+            return res.status(400).json({ success: false, message: "Please enter a valid product price." });
+        }
+
+        if (!Number.isFinite(discountPercentage) || discountPercentage < 0 || discountPercentage > 100) {
+            if (req.file) {
+                await deleteProductImage(productImageUrl(req.file.filename));
+            }
+            return res.status(400).json({ success: false, message: "Discount percentage must be between 0 and 100." });
+        }
+
         // Check negative values
         if (hasNegativeNumber(data)) {
             if (req.file) {
@@ -233,33 +251,24 @@ export const adminCreateProduct = async (req, res) => {
             });
         }
 
-        // Create product object with sale price logic
-        let productPrice = data.price;
-        let productOldPrice = data.oldPrice;
-        let productSalePrice = data.salePrice;
-
-        // If sale price is provided and is less than current price, apply sale
-        if (productSalePrice !== undefined && productSalePrice > 0) {
-            if (productSalePrice < productPrice) {
-                productOldPrice = productPrice;  // Save current price as old price
-                productPrice = productSalePrice; // Set new sale price
-                productSalePrice = undefined;    // Clear salePrice as it's now applied
-            }
-        }
+        // Calculate discounted selling price from original price and discount percentage
+        const discountedPrice = originalPrice - (originalPrice * discountPercentage / 100);
+        const productOldPrice = discountPercentage > 0 ? originalPrice : null;
+        const finalDiscountPercentage = discountPercentage > 0 ? discountPercentage : 0;
 
         // Create product object
         const product = new Product({
             name: data.name,
             description: data.description,
-            price: productPrice,
+            price: discountedPrice,
             oldPrice: productOldPrice,
+            discountPercentage: finalDiscountPercentage,
             category: data.category,
             stock: data.stock ?? 0,
             tags: data.tags ?? [],
             isBestSeller: data.isBestSeller ?? false,
             isActive: (data.stock ?? 0) > 0,
-            image: image.trim(),
-            salePrice: productSalePrice
+            image: image.trim()
         });
 
         // Save product in MongoDB
@@ -296,33 +305,40 @@ export const adminUpdateProduct = async (req, res) => {
             return res.status(404).json({ success: false, message: "Product not found" });
         }
 
-        // Handle sale price logic during update
-        let productPrice = data.price;
-        let productOldPrice = data.oldPrice;
-        let productSalePrice = data.salePrice;
+        // Determine original price and discount for recalculation.
+        // If the client does not send price/discountPercentage, fall back to the
+        // product's existing values so unrelated updates do not change pricing.
+        const originalPrice = data.price !== undefined ? Number(data.price) : Number(product.oldPrice ?? product.price);
+        const discountPercentage = data.discountPercentage !== undefined ? Number(data.discountPercentage) : Number(product.discountPercentage ?? 0);
 
-        // If sale price is provided and is less than current price, apply sale
-        if (productSalePrice !== undefined && productSalePrice > 0) {
-            if (productSalePrice < productPrice) {
-                productOldPrice = productPrice;  // Save current price as old price
-                productPrice = productSalePrice; // Set new sale price
-                productSalePrice = undefined;    // Clear salePrice as it's now applied
-            }
+        if (!Number.isFinite(originalPrice) || originalPrice < 0) {
+            if (req.file) await deleteProductImage(productImageUrl(req.file.filename));
+            return res.status(400).json({ success: false, message: "Please enter a valid product price." });
         }
+
+        if (!Number.isFinite(discountPercentage) || discountPercentage < 0 || discountPercentage > 100) {
+            if (req.file) await deleteProductImage(productImageUrl(req.file.filename));
+            return res.status(400).json({ success: false, message: "Discount percentage must be between 0 and 100." });
+        }
+
+        // Calculate discounted selling price
+        const discountedPrice = originalPrice - (originalPrice * discountPercentage / 100);
+        const productOldPrice = discountPercentage > 0 ? originalPrice : null;
+        const finalDiscountPercentage = discountPercentage > 0 ? discountPercentage : 0;
 
         const oldImage = product.image;
         product.set({
             name: data.name,
             description: data.description,
-            price: productPrice,
+            price: discountedPrice,
             oldPrice: productOldPrice,
+            discountPercentage: finalDiscountPercentage,
             category: data.category,
             stock: data.stock ?? product.stock,
             tags: data.tags ?? product.tags,
             isBestSeller: data.isBestSeller ?? product.isBestSeller,
             isActive: (data.stock ?? product.stock) > 0,
-            image: data.image !== undefined ? data.image : product.image,
-            salePrice: productSalePrice
+            image: data.image !== undefined ? data.image : product.image
         });
         if (req.file) product.image = productImageUrl(req.file.filename);
 
