@@ -1,17 +1,7 @@
-
-// ========================================
-// 1. API URL
-// ========================================
-
 const API_URL = "http://localhost:3000/api/v1/products/search";
 
 
-// ========================================
-// 2. GET HTML ELEMENTS
-// ========================================
-
 const searchArea = document.getElementById("desktop-search-area");
-
 const searchBtn = document.getElementById("desktop-search-btn");
 
 const searchBox = document.getElementById("desktop-search-box");
@@ -23,18 +13,10 @@ const closeBtn = document.getElementById("desktop-search-close");
 const searchResults = document.getElementById("search-results");
 
 
-// ========================================
-// 3. VARIABLES
-// ========================================
-
 let searchTimer = null;
 
 let searchController = null;
 
-
-// ========================================
-// 4. OPEN SEARCH
-// ========================================
 
 const openSearch = () => {
 
@@ -57,13 +39,8 @@ const openSearch = () => {
 };
 
 
-// Search icon click
+
 searchBtn.addEventListener("click", openSearch);
-
-
-// ========================================
-// 5. CLOSE SEARCH
-// ========================================
 
 const closeSearch = () => {
 
@@ -105,10 +82,6 @@ const closeSearch = () => {
 closeBtn.addEventListener("click", closeSearch);
 
 
-// ========================================
-// 6. ESCAPE KEY EVENT
-// ========================================
-
 document.addEventListener("keydown", (event) => {
 
     if (event.key === "Escape" && searchBtn.classList.contains("hidden")) {
@@ -119,10 +92,6 @@ document.addEventListener("keydown", (event) => {
 
 });
 
-
-// ========================================
-// 7. CLICK OUTSIDE EVENT
-// ========================================
 
 document.addEventListener("click", (event) => {
 
@@ -140,10 +109,6 @@ document.addEventListener("click", (event) => {
 
 });
 
-
-// ========================================
-// 8. SEARCH INPUT EVENT
-// ========================================
 
 searchInput.addEventListener("input", () => {
 
@@ -174,9 +139,6 @@ searchInput.addEventListener("input", () => {
 });
 
 
-// ========================================
-// 9. FETCH PRODUCTS FROM BACKEND
-// ========================================
 
 const searchProducts = async (keyword) => {
 
@@ -235,11 +197,6 @@ const searchProducts = async (keyword) => {
     }
 
 };
-
-
-// ========================================
-// 10. DISPLAY SEARCH RESULTS
-// ========================================
 
 const displaySearchResults = (products) => {
 

@@ -197,6 +197,7 @@
         status.classList.add("hidden");
     }
 
+    // get the data from backend
     async function loadSections() {
         try {
             const response = await fetch(API_URL);

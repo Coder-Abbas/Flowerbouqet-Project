@@ -261,7 +261,16 @@
           </div>
         </div>
       </footer>
+
+
+
+
       <div id="site-toast-container" class="fixed right-4 top-4 z-[300] flex w-[min(92vw,380px)] flex-col gap-3" aria-live="polite" aria-atomic="false"></div>
+
+
+
+
+      
       <template id="product-card-template">
         <article class="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white p-2 shadow-sm sm:p-3">
           <div class="relative aspect-square w-full overflow-hidden rounded-lg bg-gray-100">
