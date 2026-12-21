@@ -96,7 +96,7 @@ function makeProductImage(product) {
   const imageUrl = getProductImageUrl(product);
 
   if (!imageUrl) {
-    wrapper.innerHTML = '<i class="fa-solid fa-seedling text-violet-300"></i>';
+    wrapper.textContent = 'error in image';
     return wrapper;
   }
 
@@ -105,7 +105,7 @@ function makeProductImage(product) {
   image.alt = `${product.name || "Product"} image`;
   image.className = "h-full w-full object-cover";
   image.addEventListener("error", () => {
-    wrapper.innerHTML = '<i class="fa-solid fa-seedling text-violet-300"></i>';
+    wrapper.textContent = 'error in image';
   }, { once: true });
   wrapper.appendChild(image);
   return wrapper;

@@ -277,8 +277,8 @@ const searchProducts = async (req, res) => {
                 },
                 {
                     description: {
-                        $regex: searchTerm,
-                        $options: "i"
+                        $regex: searchTerm, //pattern matching k leye use hota ha
+                        $options: "i"  // it is used for case-insensitive matching ABC abc are same now
                     }
                 },
                 {

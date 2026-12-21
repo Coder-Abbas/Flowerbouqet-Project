@@ -69,8 +69,8 @@
 
       <div class="border-b border-gray-200 bg-white px-4 md:px-6">
         <div class="mx-auto flex min-h-[76px] max-w-[1800px] items-center justify-between gap-3 min-[801px]:min-h-[96px] min-[1536px]:min-h-[120px]">
-          <a href="/index.html" class="shrink-0" aria-label="Flower Bouquet Shop home">
-            <img src="/images/flowerbouquetshop-logo.webp" alt="Flower Bouquet Shop" class="h-14 w-auto object-contain sm:h-16 min-[801px]:h-16 min-[1536px]:h-24" />
+          <a href="frontend/index.html" class="shrink-0" aria-label="Flower Bouquet Shop home">
+            <img src="https://flowerbouquetshop.pk/wp-content/uploads/2026/10/flowerbouquetshop-logo-208x71.png" alt="Flower Bouquet Shop" class="h-14 w-auto object-contain sm:h-16 min-[801px]:h-16 min-[1536px]:h-24" />
           </a>
           <nav aria-label="Main navigation" class="hidden min-w-0 flex-1 min-[801px]:block">
             <ul class="flex flex-wrap items-center justify-end gap-x-2 text-xs text-gray-900 min-[1000px]:gap-x-3 min-[1100px]:text-sm min-[1280px]:gap-x-4 min-[1536px]:text-lg 2xl:gap-x-7">

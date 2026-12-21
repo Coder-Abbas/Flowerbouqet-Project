@@ -31,7 +31,7 @@
         try {
             const response = await fetch(API_URL, { credentials: "include" });
             if (!response.ok) {
-                updateHeader(null);
+                updateHeader(null); 
                 return;
             }
 
